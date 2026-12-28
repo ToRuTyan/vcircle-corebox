@@ -104,7 +104,7 @@ dialog{width:540px;max-width:94vw;max-height:90dvh;padding:0;border:1px solid #3
 #followPrompt{position:fixed;isolation:isolate;width:410px;max-width:calc(100vw - 30px);margin:auto;align-items:center;text-align:center;padding:24px 28px 29px;background:radial-gradient(ellipse at 50% 8%,#17455688,transparent 67%),linear-gradient(142deg,#15293e,#0e1b2c 80%);border:1px solid #3f6174;border-radius:15px;box-shadow:0 20px 80px #000b,0 0 45px #5cd5ea10}
 #followPrompt::before{content:"";position:absolute;inset:0 18% auto;height:2px;background:linear-gradient(90deg,transparent,#5df9d2,transparent)}
 #followPrompt::backdrop{background:#020914ab;backdrop-filter:blur(4px)}
-.catMark{width:117px;max-height:23dvh;flex:none;margin-bottom:8px;filter:drop-shadow(0 4px 14px #52f5cc29)}
+.bunnyMark{width:135px;max-height:25dvh;flex:none;margin-bottom:7px;filter:drop-shadow(0 4px 14px #52f5cc29)}
 #followTitle{font-size:23px;line-height:1.45;letter-spacing:.035em;color:#f4fcff;font-weight:700}
 #followText{color:#b4cbdc;font-size:15px;line-height:1.6;margin:6px 0 24px}
 .followActions{display:grid;grid-template-columns:1fr 1.18fr;gap:12px;width:100%}
@@ -241,19 +241,24 @@ dialog{width:540px;max-width:94vw;max-height:90dvh;padding:0;border:1px solid #3
 </main>
 <footer><span id="context"></span><span>本地计算　·　实际效果以游戏内为准</span></footer>
 <dialog id="followPrompt" aria-labelledby="followTitle" aria-describedby="followText">
-<svg class="catMark" viewBox="0 0 126 90" fill="none" aria-hidden="true">
-  <path d="M18 20v12m-6-6h12m83 35v9m-4.5-4.5h9" stroke="#6bf8d6" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M107 10q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M19 60q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" fill="#ffd68d"/>
-  <path d="M29 38 33 15Q34 8 40 12l16 11q7-1.5 14 0l16-11q6-4 7 3l4 23q5 6 5 14c0 18-15 26-39 26S24 70 24 52q0-8 5-14Z" fill="#133945" stroke="#63f8d1" stroke-width="3" stroke-linejoin="round"/>
-  <path d="m38 21 9 6-11 5Zm50 0-9 6 11 5Z" fill="#fcaace"/>
-  <g stroke="#e3fff9" stroke-width="3" stroke-linecap="round">
-    <path d="M44 48q4-7 8 0m22 0q4-7 8 0m-27 7q4 7 8 0 4 7 8 0"/>
-  </g>
-  <g stroke="#ff99bb" stroke-width="2.5" stroke-linecap="round"><path d="m40 54-2 4m7-4-2 4m39-4-2 4m7-4-2 4"/></g>
-  <path d="M63 10C55 4 50 14 63 20 76 14 71 4 63 10Z" fill="#ff9fbe"/>
+<svg class="bunnyMark" viewBox="0 0 144 114" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="bunnyFur" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#235463"/><stop offset="1" stop-color="#103543"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 37v12m-6-6h12m100 26v10m-5-5h10" stroke="#71f6da" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M121 22q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M20 73q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" fill="#ffd88f"/>
+  <path d="M72 17c-6-7-16 2 0 12 16-10 6-19 0-12Z" fill="#ff9fbe"/>
+  <path d="M48 46C37 29 33 9 42 6c9-3 18 15 22 34q8-1 16 0c4-19 13-37 22-34 9 3 5 23-6 40 10 6 15 16 15 29 0 18-16 26-39 26s-39-8-39-26c0-13 5-23 15-29Z" fill="url(#bunnyFur)" stroke="#64f7d3" stroke-width="3.3" stroke-linejoin="round"/>
+  <path d="M54 43C47 31 41 14 45 14s10 14 13 27Zm36 0c7-12 13-29 9-29s-10 14-13 27Z" fill="#ffaccc"/>
+  <path d="M52 68q4-8 9 0m22 0q5-8 9 0M64 76q4 6 8 0 4 6 8 0" stroke="#eafffb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M69 72q3-2 6 0-3 6-6 0Z" fill="#ffb5cf"/>
+  <g fill="#ff95b7"><ellipse cx="49" cy="76" rx="5.5" ry="2.8"/><ellipse cx="95" cy="76" rx="5.5" ry="2.8"/></g>
+  <path d="M44 98c-1-11 15-13 17-2 2 11-16 12-17 2Zm56 0c1-11-15-13-17-2-2 11 16 12 17 2Z" fill="#1b4754" stroke="#64f7d3" stroke-width="3"/>
 </svg>
-<h2 id="followTitle">关注弥月Mizuki喵</h2>
-<p id="followText">关注弥月Mizuki谢谢喵</p>
+<h2 id="followTitle">关注弥月Mizuki兔</h2>
+<p id="followText">关注弥月Mizuki谢谢兔</p>
 <div class="followActions">
 <button type="button" class="sub" id="neverRemind">以后不再提醒</button>
 <a class="accent" id="visitMizuki" href="https://space.bilibili.com/1789460279" target="_blank" rel="noopener noreferrer">现在就去关注！</a>
