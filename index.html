@@ -293,6 +293,42 @@ dialog{width:540px;max-width:94vw;max-height:90dvh;padding:0;border:1px solid #3
 @media(max-height:570px){#roleTip .rpLine{line-height:19px}#roleTip .rpBlock{padding-block:5px}#roleTip .rpHead{padding-block:5px}#roleTip .rpTitle{margin-bottom:1px}}
 @media(max-height:450px){#roleTip .roleSheet{zoom:.82}}
 @media(max-height:340px){#roleTip .roleSheet{zoom:.65}}
+.crewReadout .toUnused{color:var(--cyan);font-size:12px;margin-left:auto;padding:0 3px;min-height:20px;gap:2px}
+#unusedCards{scroll-margin-block:8px}
+.swapRow{display:flex;align-items:center;gap:4px;margin:6px 0}
+.swapRow .swap{display:flex;justify-content:flex-start;margin:0;flex:1;min-height:42px;gap:8px;background:#142436;border:1px solid #2b435a;padding:4px 9px;color:var(--qual)}
+.swapRow .cardArt,.swapTarget.placed .cardArt,.swapBar .cardArt{width:25px;height:25px;flex-shrink:0}
+.swapRow .swap strong,.swapBar strong,.placed.swapTarget strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--qual)}
+.swapRow .swap small,.swapBar small{color:#c1d2e2}
+.swapRow .swap>span:last-child{font-size:12px;color:var(--lime);margin-left:auto}
+.swapRow .swap[aria-pressed=true],.swapRow .swap:hover:not(:disabled){background:#123839;border-color:#40ddbe}
+.swapRow .compareSwap{font-size:12px;min-height:37px;padding-inline:7px}
+.swapBar{display:flex;gap:7px;align-items:center;min-width:0;white-space:nowrap;flex:1;font-size:14px}
+.swapBar span{font-size:13px;color:var(--lime);margin-left:6px}
+#modebar:has(.swapBar){background:linear-gradient(90deg,#15373e,#102335);border-bottom:1px solid #285055}
+#modebar .stopSwap{flex-shrink:0;padding-inline:9px;background:#182d40;border:1px solid #496278;color:var(--ink);min-height:27px}
+.tile.card.swapTarget{cursor:pointer;touch-action:manipulation;border-color:#5ff2d0;box-shadow:inset 0 0 0 1px #50f6cf38,0 0 9px #57fcd41a}
+.grid:has(.swapTarget) .tile:not(.swapTarget){opacity:.46;touch-action:auto;pointer-events:none}
+.grid:has(.swapTarget) .tile.hero{opacity:.68}
+.tile.card.swapTarget:is(:hover,:focus-visible,.hi){outline:2px solid var(--lime);outline-offset:1px;filter:brightness(1.22);z-index:3}
+.tile.card.swapTarget.restricted{border-color:#634956;box-shadow:none;opacity:.56;cursor:not-allowed}
+.placed.swapTarget{align-items:center;min-height:43px;padding:5px 1px}
+.placed.swapTarget.restricted{opacity:.66;cursor:not-allowed}
+.swapDiff{display:inline-flex;align-items:center;font-weight:700;color:#d3e1ef;line-height:1.3}
+.placed .swapDiff{margin-left:auto;font-size:14px}
+.swapDiff.loss{color:#ff9da5}
+.swapDiff.gain,#legend .swapKey{color:var(--lime)}
+.swapDiff.blocked{font-size:11px;color:#edc4a1}
+@keyframes returned{from{border-color:var(--lime);background:#175052}to{border-color:#2b435a;background:#142436}}
+@media(prefers-reduced-motion:no-preference){.swapRow .returned{animation:returned 2s ease-out}}
+@container(max-width:430px){
+ .swapBar{font-size:12px;gap:4px}
+ .swapBar span{margin-left:2px;font-size:11px}
+ .swapBar .cardArt{height:20px;width:20px}
+ #modebar .stopSwap{font-size:11px;padding-inline:6px}
+ #legend:has(.swapKey){gap:7px;font-size:11px}
+}
+@media(max-width:675px){#notice{width:max-content;max-width:94vw;font-size:12px;padding:9px 12px;text-align:center}}
 </style></head>
 <body><header><div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true"><path d="M6 9h11l8 21 9-23h10L29 41h-9Z" fill="#57ffe3"/><path d="M4 27C-1 38 45 23 45 13" stroke="#fff" stroke-width="3"/><path d="M24 2l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z" fill="#fff"/></svg><div><h1>芯盒配卡器</h1><small>虚环　/　CORE BOX</small></div></div><div id="setup"></div><nav id="nav"><button id="settingsLink" data-a="settings" class="flat">更多设置</button>
 <a class="authorLink" href="https://space.bilibili.com/3044745" target="_blank" rel="noopener noreferrer">
@@ -2141,6 +2177,7 @@ function drawCards(){
  }).join('')||`<div class="empty">${icon('bag',28)}<p>${owned&&!S.deck.length?'还没有添加心得卡':'没有符合筛选条件的卡'}</p>${btn('clearfilter',owned&&!S.deck.length?'去卡库添加':'重置筛选')}</div>`;
 }
 function renderSolution(){
+ swapPick=null;
  result=cache[S.count]||null;
  if(!result?.best?.[index])index=0;
  const b=manualPlan||result?.best?.[index];view=ex=current=null;
@@ -2157,6 +2194,7 @@ function boardUI(){
  $('#modebar').innerHTML=editing?`<div class="seg">${seg('open','已开格',editing==='open')}${seg('special','特性格',editing==='special')}</div><span class="muted">已开 ${draft.open.length} 格</span><div class="grow"></div>${btn('resetBoard','初始')}${btn('full','全开')}`:
  `<div class="seg">${seg('plan','摆放图',mode==='plan')}${seg('route','解锁图',mode==='route')}</div><span class="muted">${S.open.length} 已开${current?'　+'+current.route.length+' 建议':''}</span><div class="grow"></div>${btn('edit',icon('pen',14)+' 编辑棋盘','flat')}${btn('resetNow',icon('reset',14)+' 重置棋盘','flat')}`;
  gridUI();
+ if(swapPick)markSwapTargets();
  $('#roster').innerHTML=!editing&&!S.units.length?`<span class="muted">尚未添加机体</span><div class="grow"></div>${btn('units',icon('person',15)+' 候选机体 0','flat')}`:editing?`<p>点格子切换${editing==='open'?'解锁状态':'特性标记'}，保留实际已开的格子。</p>`:`${liveUnits().map((u,i)=>btn('units',`<b>${unitNumber(i)}</b> ${esc(u.name)} <small>${current?range(current.roles[i]):'待排'}</small>`,'member r'+(unitNumber(i)-1))).join('')}<div class="grow"></div>${btn('units',icon('person',15)+' 候选机体 '+S.units.length,'flat')}`;
  $$('#roster .member').forEach((el,i)=>{el.dataset.hero=i});
 }
@@ -2231,9 +2269,10 @@ function reportUI(){
  const selected=b.manual?'手动调整':index&&b.rank<result.best[0].rank?'备选方案':result.exact?'穷举最优':'搜索最佳';
 
  html+=`<div class="score"><div><small>${S.count} 人 · ${selected}</small><div class="big">${space?r.geo.toFixed(2)+' 分':scoreLabel(b)}</div></div><div class="scoreRight">${space?`通用卡位 ${r.filled} 个<br>双邻接 ${r.dual} 个`:`${r.stars}★　·　${r.filled}/${S.deck.length} 张　·　${r.metrics[4]} 特性<br>${liveUnits(b).map(u=>esc(u.name)).join(' / ')}`}</div></div>`;
+ const unused=space?[]:S.deck.map((_,i)=>i).filter(i=>!b.slots.includes(i));
  const reserve=S.units.filter((u,i)=>!b.ids.includes(i));
  const sense=S.senseMode==='active'?candidateSense(liveUnits(b)):S.team;
- if(!space||reserve.length)html+=`<div class="crewReadout">${space?'':`<span>加星感知 <b>${sense}</b> · ${S.senseMode==='active'?'仅出战':S.teamManual?'团队手填':'团队合计'}</span>`}${reserve.length?`<span>替补　${reserve.map(u=>esc(u.name)).join(' / ')}</span>`:''}</div>`;
+ if(!space||reserve.length)html+=`<div class="crewReadout">${space?'':`<span>加星感知 <b>${sense}</b> · ${S.senseMode==='active'?'仅出战':S.teamManual?'团队手填':'团队合计'}</span>`}${reserve.length?`<span>替补　${reserve.map(u=>esc(u.name)).join(' / ')}</span>`:''}${unused.length?btn('unused','未放入 '+unused.length+' '+icon('down',12),'flat toUnused'):''}</div>`;
  if(!space)html+=`<button class="peaks" data-a="math" title="查看机体和评分明细">${combat.map((t,i)=>`<span class="t${[4,1,3,2][i]}">${t}<b>${r.peaks[i]}</b></span>`).join('')}</button>`;
  if(!space)html+=`<div class="stats">${stats().map(([k,v])=>`<span>${k} <b>+${fmt(v)}</b></span>`).join('')}</div>`;
  html+=`<div class="hrow">${result.best.map((a,i)=>seg('alt-'+i,'方案 '+(i+1),!b.manual&&index===i)).join('')}<div class="grow"></div>${btn('math','收益明细','flat')}</div>`;
@@ -2243,16 +2282,14 @@ function reportUI(){
  const rest=S.k-b.route.length;
  html+=`<h3>${icon('unlock',16)}推荐解锁 ${b.route.length?btn('acceptRoute','沿用解锁','flat keep'):''}<small>${b.route.length} 格${rest?' · 可省 '+rest+' 次':''}</small></h3>`;
  html+=b.route.map((q,i)=>btn('info-'+q,`<i>${i+1}</i><b>${cell(q)}</b><span>${why(q)}</span>`,'step')).join('')||'<p class="tip">现有格子可完成这套摆法，无需解锁。</p>';
- html+=`<h3>${icon('cards',16)}心得卡位置 <small>点击查看联动</small></h3>`;
+ html+=`<h3>${icon('cards',16)}心得卡位置 <small>${swapPick?'点击替换 · 总星变化':'点击查看联动'}</small></h3>`;
  html+=r.used.map(q=>{
   if(space)return btn('info-'+q,`<b>${cell(q)}</b>　通用卡位 · 邻接 ${r.props[q].n} 人`,'step');
   const d=labelOf(b,q),lv=S.deck[b.slots[q]][1],delta=ex.cards[q],a=r.props[q],t=DB.traits[d.feature];
+  if(swapPick)return swapTargetRow(q,d,lv);
   return btn('info-'+q,`<span class="pos">${cell(q)}</span><span class="grow"><strong>${d.name}</strong> <small>Lv.${lv}</small><small class="break">${a.n?'邻接 '+neighbours(q):'未邻接选手'} · 全盘净增 ${signed(delta.stars)}★</small>${a.n?`<small class="break">${tags[d.tag]} +${r.stars} / 人　${statText(d,lv)}</small>`:''}${t&&r.active.includes(q)?`<small class="break purple">◇ ${esc(t.short||t.condition)}</small>`:''}</span><b>${r.vals[q]}★</b>`,'placed t'+d.tag+' q'+d.rarity)
  }).join('')||'<p class="tip">全部可用格已被选手占用。</p>';
- if(!space){
-  const unused=S.deck.map((_,i)=>i).filter(i=>!b.slots.includes(i));
-  if(unused.length)html+=`<h3>未放入 <small>${unused.length} 张 · 点击比较替换</small></h3>`+unused.map(i=>btn('swap-'+i,`${card(S.deck[i][0]).name} Lv.${S.deck[i][1]}　›`,'swap q'+card(S.deck[i][0]).rarity)).join('');
- }
+ if(unused.length)html+=unusedCardsUI(unused);
  area.innerHTML=html;
 }
 function cardDetail(id,lv,q){
@@ -2849,16 +2886,31 @@ function movePlacement(E,c,b,from,to){
  const {recommended}=E.explain(c,{...moved,open,route},true);
  if(recommended.length>c.k)return tooFar();
  if(![...required].every(q=>c.open.includes(q)||recommended.includes(q)))return error('开格路径不连续');
- const candidate=E.manual(c,{...moved,open:[...c.open,...recommended],route:recommended});
- if(!candidate.valid)return error('该摆法不满足机体技能或必激活特性要求');
- if(candidate.gap)return error('该摆法低于「更多设置」中的分项最低分');
+ return scorePlacement(E,c,{...moved,open:[...c.open,...recommended],route:recommended});
+}
+function scorePlacement(E,c,b){
+ const candidate=E.manual(c,b);
+ if(!candidate.valid)return {error:'该摆法不满足机体技能或必激活特性要求'};
+ if(candidate.gap)return {error:'该摆法低于「更多设置」中的分项最低分'};
  return {plan:candidate};
 }
-if(typeof module!=='undefined')module.exports={movePlacement};
+// Slots identify individual backpack copies, even when card and level match.
+// Only the occupant changes, so all unlocks and the entire route remain valid.
+function replacePlacement(E,c,b,incoming,to){
+ if(!b||c.goal==='space'||!c.bag?.length)return {error:'请先选择已摆放心得卡的方案'};
+ if(!Number.isInteger(incoming)||incoming<0||!c.bag[incoming]||b.slots.includes(incoming))
+   return {error:'请从「未放入」中重新选择心得卡'};
+ if(!Number.isInteger(to)||to<0||to>=36||!b.open.includes(to)||!c.bag[b.slots[to]]||b.roles.some(q=>E.blocks[q].includes(to)))
+   return {error:'请选择要替换的上阵心得卡'};
+ const slots=b.slots.slice();
+ slots[to]=incoming;
+ return scorePlacement(E,c,{...b,slots});
+}
+if(typeof module!=='undefined')module.exports={movePlacement,replacePlacement};
 
-let manualPlan=null,moveStack=[],drag=null,squelchClick=0;
+let manualPlan=null,moveStack=[],drag=null,squelchClick=0,swapPick=null;
 function clearArrangement(){
- manualPlan=null;moveStack=[];cancelDrag()
+ manualPlan=null;moveStack=[];swapPick=null;cancelDrag()
 }
 function cancelDrag(){
  if(!drag)return;
@@ -2908,7 +2960,7 @@ function dragOver(){
 }
 const boardHost=$('#boardWrap');
 boardHost.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0||editing||mode!=='plan'||!plan()||drag)return;
+ if(!e.isPrimary||e.button!==0||editing||mode!=='plan'||!plan()||drag||swapPick)return;
  const source=e.target.closest('.tile.card,.tile.hero,.tile.generic');if(!source)return;
  squelchClick=0;
  const b=plan();
@@ -2931,11 +2983,15 @@ document.addEventListener('pointerup',e=>{
  e.preventDefault();d.x=e.clientX;d.y=e.clientY;dragOver();cancelDrag();
  applyMove(d)
 });
-function applyMove(d){
- if(d.out.error){toast(d.out.error);return}
- if(!d.out.plan||plan()!==d.b)return;
+function commitManual(b,out){
+ if(out.error){toast(out.error);return false}
+ if(!out.plan||plan()!==b)return false;
  moveStack.push(manualPlan);if(moveStack.length>60)moveStack.shift();
- manualPlan=d.out.plan;renderSolution();
+ manualPlan=out.plan;swapPick=null;renderSolution();
+ return true
+}
+function applyMove(d){
+ if(!commitManual(d.b,d.out))return;
  const before=scoreLabel(d.b),now=scoreLabel(manualPlan);
  toast(`${cell(d.from)} → ${cell(d.to)}　${before} → ${now}`)
 }
@@ -2943,7 +2999,7 @@ function applyMove(d){
 boardHost.addEventListener('keydown',e=>{
  const directions={ArrowUp:-6,ArrowDown:6,ArrowLeft:-1,ArrowRight:1};
  const step=directions[e.key],source=e.target.closest('.tile.card,.tile.hero,.tile.generic');
- if(!source||!step||drag||editing||mode!=='plan'||!plan()||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!source||!step||drag||swapPick||editing||mode!=='plan'||!plan()||e.altKey||e.metaKey||e.ctrlKey)return;
  e.preventDefault();
  if(Object.keys(jobs).length){toast('计算完成或停止后可移动');return}
  const from=+source.dataset.pos,b=plan(),to=from+step*(e.shiftKey?2:1);
@@ -2962,6 +3018,97 @@ boardHost.addEventListener('dragstart',e=>e.preventDefault());
 boardHost.addEventListener('click',e=>{
  if(e.detail&&performance.now()<squelchClick){e.preventDefault();e.stopImmediatePropagation();squelchClick=0}
 },true);
+
+// An unused card is a particular copy in S.deck. Only the placement changes.
+function copyName(i){
+ const [id,lv]=S.deck[i];
+ return card(id).name+' Lv.'+lv
+}
+function unusedCardsUI(indices){
+ const hint=swapPick?'再点已选卡可取消':view.used.length?'选卡后点击棋盘换入':'当前无上阵卡位';
+ return `<section id="unusedCards"><h3>${icon('bag',16)}未放入 · ${indices.length} 张<small>${hint}</small></h3>`+
+ indices.map(i=>{
+  const [id,lv]=S.deck[i],d=card(id),picked=swapPick?.i===i;
+  return `<div class="swapRow q${d.rarity} t${d.tag}">
+    <button class="swap" data-a="swap-${i}" aria-pressed="${picked}" ${view.used.length?'':'disabled'}>
+     ${cardArt(d,22)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small><span>${picked?'已选':'换入'}</span>
+    </button>${btn('compareSwap-'+i,'比较','flat compareSwap','比较'+copyName(i)+'的替换收益')}</div>`
+ }).join('')+'</section>'
+}
+function swapDelta(out){
+ if(!out.plan)return '<span class="swapDiff blocked">受限</span>';
+ const delta=out.plan.stars-view.stars;
+ return `<span class="swapDiff ${delta<0?'loss':delta>0?'gain':''}">${delta?signed(delta):'±0'}★</span>`
+}
+function swapTargetText(q,out){
+ return cell(q)+' · '+copyName(plan().slots[q])+'　'+(out.error||'换为'+copyName(swapPick.i)+'，总星 '+view.stars+' → '+out.plan.stars)
+}
+function swapTargetRow(q,d,lv){
+ const out=swapPick.targets.get(q);
+ return btn('replace-'+q,`<span class="pos">${cell(q)}</span>${cardArt(d,21)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small>${swapDelta(out)}`,
+  'placed swapTarget t'+d.tag+' q'+d.rarity+(out.error?' restricted':''),'列表换卡 '+swapTargetText(q,out))
+}
+// Keep the selected or returned copy visible as the detailed rows change height.
+// Scrolling just the report leaves the board in view on narrow screens.
+function revealUnused(i){
+ const area=$('#report'),button=$('#unusedCards [data-a="swap-'+i+'"]');
+ if(!button)return;
+ const bounds=area.getBoundingClientRect(),row=button.getBoundingClientRect();
+ if(row.bottom>bounds.bottom-12)area.scrollTop+=row.bottom-bounds.bottom+12;
+ else if(row.top<bounds.top+6)area.scrollTop+=row.top-bounds.top-6;
+ return button
+}
+function markSwapTargets(){
+ const {i,targets}=swapPick,[id,lv]=S.deck[i],d=card(id);
+ $('#modebar').innerHTML=`<div class="swapBar q${d.rarity}" role="status">${cardArt(d,22)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small><span>点击上阵卡替换</span></div>`+btn('cancelSwap','取消换卡','flat stopSwap');
+ $('#legend').innerHTML='<span class="swapKey">卡面数字为换入后的总星变化</span><span>原卡退回「未放入」</span>';
+ for(const el of $$('#boardWrap [data-pos]')){
+  const q=+el.dataset.pos,out=targets.get(q);
+  if(!out){el.disabled=true;continue}
+  el.classList.add('swapTarget');
+  if(out.error)el.classList.add('restricted');
+  el.dataset.a='replace-'+q;
+  el.title=swapTargetText(q,out);
+  el.setAttribute('aria-label',el.title);
+  el.querySelector('.starMini').innerHTML=swapDelta(out)
+ }
+}
+function chooseSwap(i){
+ if(swapPick?.i===i)return cancelSwap();
+ const b=plan();
+ if(!b||spaceMode()||!S.deck[i]||b.slots.includes(i))return;
+ if(Object.keys(jobs).length)return toast('计算完成或停止后可换卡');
+ if(!view.used.length)return toast('当前方案没有上阵的心得卡');
+ const c={...config(S.count,b),reference:result.reference};
+ const targets=new Map(view.used.map(q=>[q,replacePlacement(E,c,b,i,q)]));
+ const first=view.used.find(q=>targets.get(q).plan);
+ if(first==null)return toast(targets.get(view.used[0]).error);
+ swapPick={i,b,targets};mode='plan';squelchClick=0;
+ boardUI();reportUI();revealUnused(i);
+ const target=$('#boardWrap [data-pos="'+first+'"]');
+ target?.focus({preventScroll:true});
+ $('#boardWrap').closest('.center').scrollIntoView({block:'nearest'})
+}
+function cancelSwap(){
+ if(!swapPick)return;
+ const i=swapPick.i;
+ swapPick=null;boardUI();reportUI();
+ revealUnused(i)?.focus({preventScroll:true})
+}
+function placeSwap(q){
+ if(!swapPick||swapPick.b!==plan())return;
+ const {b,i,targets}=swapPick,out=targets.get(q);
+ if(!out)return;
+ const previous=b.slots[q];
+ if(!commitManual(b,out))return;
+ const back=revealUnused(previous);
+ back?.classList.add('returned');
+ $('#boardWrap [data-pos="'+q+'"]')?.focus({preventScroll:true});
+ toast(`${cell(q)} 换入 ${copyName(i)}，${copyName(previous)} 已退回「未放入」　${b.stars}★ → ${manualPlan.stars}★`)
+}
+document.addEventListener('keydown',e=>{
+ if(swapPick&&e.key==='Escape'&&!$('#modal').open){e.preventDefault();cancelSwap()}
+});
 
 // The solver orders its combat vector as crush, block, focus, dodge.
 // The in-game inspection panel uses focus, dodge, crush, block.
@@ -3136,7 +3283,11 @@ function action(key){
   if(b&&view.occ[n]>=0){const i=view.occ[n];dlg('角色属性',roleSheet(i,true),btn('units','修改队伍')+btn('dismiss','关闭','accent'))}
   else if(b&&b.slots[n]>=0&&!spaceMode())cardDetail(...S.deck[b.slots[n]],n);
   else dlg(cell(n)+' · '+(S.special.includes(n)?'特性格':'普通格'),`<p>${b?.route.includes(n)?'第 '+(b.route.indexOf(n)+1)+' 步解锁，'+why(n):S.open.includes(n)?'已解锁':'当前未解锁'}。</p><p>${b?'相邻选手　'+(neighbours(n)||'无'):''}</p>`,btn('edit','编辑棋盘')+btn('dismiss','关闭','accent'));break}
- case 'swap':compareSwap(n);break;
+ case 'swap':chooseSwap(n);break;
+ case 'compareSwap':compareSwap(n);break;
+ case 'replace':placeSwap(n);break;
+ case 'cancelSwap':cancelSwap();break;
+ case 'unused':$('#unusedCards h3')?.scrollIntoView({block:'start'});$('#unusedCards .swap')?.focus({preventScroll:true});break;
  case 'math':math();break;
  case 'edit':closeDlg();draft={open:S.open.slice(),special:S.special.slice()};editing='open';renderSolution();break;
  case 'open':case 'special':editing=a;boardUI();break;
@@ -3176,7 +3327,7 @@ document.addEventListener('change',e=>{
  }
 });
 function showHighlight(e){
- const el=e.target.closest('[data-a^="info-"]');if(!el||!plan())return;let q=+el.dataset.a.split('-')[1];
+ const el=e.target.closest('[data-a^="info-"],[data-a^="replace-"]');if(!el||!plan())return;let q=+el.dataset.a.split('-')[1];
  if(mode==='plan'&&view.occ[q]>=0)q=plan().roles[view.occ[q]];
  $(`[data-pos="${q}"]`)?.classList.toggle('hi',e.type==='mouseover')
 }
