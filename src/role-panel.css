@@ -1,0 +1,52 @@
+#roleTip{position:fixed;z-index:1000;pointer-events:none;width:min(278px,calc(100vw - 18px));box-sizing:border-box;filter:drop-shadow(0 10px 22px #0008);white-space:normal}
+.roleSheet{--gain:#83e5b4;font-size:14px;line-height:1.4;text-align:left;border:1px solid #466075;background:linear-gradient(115deg,#223344fa,#152433fa);border-radius:9px;overflow:hidden;box-shadow:inset 0 1px #ffffff0a;color:#e8f0f7;font-variant-numeric:tabular-nums;letter-spacing:0;font-style:normal}
+.rpHead,.rpTitle,.rpLine,.rpPower{display:flex;align-items:center}
+.rpHead{gap:9px;background:#112030;padding:10px 14px;border-top:2px solid var(--role)}
+.rpHead b,.rpPower>b{font:italic 700 21px Bahnschrift,"Segoe UI",sans-serif;color:var(--role)}
+.rpHead strong{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rpHead small{color:#b5c8d9;white-space:nowrap}
+.rpBlock{padding:8px 14px 9px}
+.rpBlock+.rpBlock{border-top:1px dashed #496074}
+.rpTitle{font-size:14px;color:#fff;gap:7px;font-weight:700;margin-bottom:4px}
+.rpTitle::before{content:"";width:6px;height:3px;background:var(--role)}
+.rpTitle small,.rpPower small{margin-left:auto;color:#9db6c9;font-size:11px}
+.rpLine{gap:7px;padding-left:13px;line-height:22px}
+.rpLine span:first-child{width:62px;display:flex;align-items:center;gap:6px;color:#d3e0eb}
+.rpLine b{font-weight:600;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:15px}
+.rpLine .rpValue{color:#fcf391}
+.rpLine .rpBlank{color:#8ea6b9}
+.rpTraining b{color:var(--gain);min-width:21px}
+.rpTraining span:last-child{color:#c6d6e3}
+.rpVs .ico{color:var(--tag)}
+.roleSheet em{font:normal 14px Bahnschrift,"Segoe UI",sans-serif;color:var(--gain)}
+.rpPower{background:#0a17254d;gap:10px;min-height:42px}
+.rpPower .rpTitle{margin:0}
+.rpPower>b{color:#fff;font-size:24px;line-height:1.05}
+.rpNote{font-size:12px;color:#b3c7d8;padding:8px 14px 12px;line-height:1.7}
+.rpBonus>span{display:inline-block;font-size:12px;line-height:20px;margin-right:8px;color:#cedae6}
+.rpBonus em{font-size:12px}
+#modal:has(#modalBody>.roleSheet){width:355px}
+#modalBody:has(>.roleSheet){padding:0}
+#modalBody>.roleSheet{border:0;border-radius:0}
+.roleExtras{grid-template-columns:1fr 1fr 1.2fr minmax(0,1.6fr);align-items:end}
+.roleExtras button{height:27px;font-size:12px;min-height:27px;color:var(--cyan)}
+.unitPeek{color:var(--role);gap:4px}
+.scanAmounts{display:grid;grid-template-columns:55px 1fr 74px 70px 60px;gap:6px;align-items:center;color:#dfe7f0;font-size:13px;margin-bottom:4px}
+.scanAmounts input{width:100%;height:28px;padding:0 5px;font-size:13px}
+.scanAmounts input:invalid{border-color:#ff9b85}
+.scanAmounts canvas{display:block;max-width:100%}
+.scanAmounts>span:nth-child(2){min-width:0}
+.scanAmounts .readGain,.scanAmounts output{color:#80edbd}
+.scanAmounts output{text-align:right;font-weight:600}
+.scanAmounts.scanCols{color:var(--muted);font-size:12px;padding-bottom:3px}
+.scanCols span:last-child{text-align:right}
+.takeOff{display:flex;align-items:center;gap:7px;font-size:12px;color:#acdacc;line-height:1.55;margin-bottom:10px}
+#modal:has(#scanZone .scanAmounts){width:565px}
+#modal:has(#scanZone .scanAmounts) .pair{margin:5px 0}
+#modal:has(#scanZone .scanAmounts) #modalBody{padding:8px 16px}
+#modal:has(#scanZone .scanAmounts) #modalHead{min-height:42px}
+#modal:has(#scanZone .scanAmounts) #modalFoot{padding-block:8px}
+@media(max-width:550px){.roleExtras{grid-template-columns:repeat(3,minmax(0,1fr))}.roleExtras button{grid-column:1/-1}.scanAmounts{grid-template-columns:48px minmax(0,1fr) 54px 49px 46px;gap:4px;font-size:12px}.scanAmounts input{padding:0 3px}.scanAmounts input::-webkit-inner-spin-button{appearance:none}.scanAmounts.scanCols{font-size:11px}}
+@media(max-height:570px){#roleTip .rpLine{line-height:19px}#roleTip .rpBlock{padding-block:5px}#roleTip .rpHead{padding-block:5px}#roleTip .rpTitle{margin-bottom:1px}}
+@media(max-height:450px){#roleTip .roleSheet{zoom:.82}}
+@media(max-height:340px){#roleTip .roleSheet{zoom:.65}}

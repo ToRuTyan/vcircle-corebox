@@ -1,0 +1,113 @@
+#leftHead{padding-inline:12px;gap:5px}
+#leftHead .tabs{gap:13px}
+.scanLaunch{margin-left:auto;background:#103b40;border-color:#27635f;color:var(--lime);gap:5px;min-height:29px;padding:0 8px;font-weight:600;font-size:12px}
+@media(max-width:1180px){#leftHead .tabs{gap:10px}#leftHead .tabs button{font-size:14px}.scanLaunch{padding:0 6px}}
+#modal:has(#cardReader){width:650px}
+#modal:has(#cardReader.hasFiles){width:790px}
+#modal:has(#cardReader) #modalHead{min-height:47px}
+#modal:has(#cardReader) #modalBody{padding:15px 18px}
+#modal:has(#cardReader) #modalFoot{padding:11px 18px;gap:8px}
+#cardDrop{width:100%;min-height:144px;border:1px dashed #3d9086;border-radius:8px;gap:15px;background:linear-gradient(115deg,#13333f,#102b37);color:var(--lime)}
+#cardDrop:is(:hover,.dragging){border-color:var(--lime);background:#1a494c}
+#cardDrop strong{display:block;text-align:left;font-size:17px;letter-spacing:1px}
+#cardDrop small{display:block;color:#adcecf;margin-top:4px;font-size:13px;white-space:normal}
+.hasFiles #cardDrop{min-height:44px;gap:8px}
+.hasFiles #cardDrop .ico{width:19px;height:19px}
+.hasFiles #cardDrop strong,.hasFiles #cardDrop small{display:inline;font-size:13px}
+.hasFiles #cardDrop small{margin-left:14px;font-size:12px}
+#scanGuide{margin:16px 0 18px}
+#scanGuide p{display:flex;align-items:baseline;gap:12px;color:#cbdae8;line-height:1.65}
+#scanGuide b{font:italic 700 15px Bahnschrift,sans-serif;color:var(--lime)}
+.scanPrivacy{display:flex;align-items:center;gap:6px;color:#9dafc3;font-size:12px;margin-top:12px}
+#scanFiles,.shot,.scanLine,.scanLine label,#scanOptions,#scanOptions label,.readCard{display:flex;gap:7px;align-items:center}
+#scanFiles{flex-wrap:wrap;margin-top:9px}
+.shot{font-size:12px;line-height:1.5;padding:3px 4px 3px 9px;color:#bdd2e2;border:1px solid #31475d;background:#162638;border-radius:5px}
+.shot b{color:var(--cyan);white-space:nowrap}
+.shot .flat{padding:0 2px;min-height:20px;color:#95aabe}
+.shot.bad{background:#392930;color:#ffb0a5;border-color:#694148}
+.shot.bad b{color:#ffb0a5}
+.scanLine{margin:9px 0 3px;flex-wrap:wrap}
+#modalBody #scanTotal{margin:0;font-size:14px}
+.scanLine label,#scanOptions label{color:#c2d2e3;font-size:12px;white-space:nowrap}
+#toggleCards{padding:0 3px;color:var(--cyan);min-height:26px;font-size:12px}
+#dedupInfo{color:#a9bed0;font-size:12px;line-height:1.6;margin:0 0 10px}
+#dedupInfo.warn,#scanOutcome.warn{color:#ffd794}
+#readCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.readCard{background:#0d1b2a;border:1px solid #283d52;padding:7px 10px;gap:10px;border-radius:6px;min-width:0}
+.readCard.unknown{background:#332b22;border-color:#ae7b43}
+.readCard.off{opacity:.62}
+.readCard input{flex:none}
+.readThumb canvas{display:block;width:57px;height:57px;border-radius:3px}
+.hitFields{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 69px;gap:4px 7px}
+.hitFields select{height:30px;width:100%;padding:0 5px;border-color:#2b435a;background:#162639}
+.hitName{color:var(--qual,#f5cf89);font-weight:600;justify-content:space-between;background:#162639;border-color:#2b435a;min-height:30px;gap:2px;padding:0 7px}
+.unknown .hitName{color:#ffd794;border-color:#9e7747}
+.readCard.manualHit{order:-1;border-color:#2d5e5a}
+.manualHit .sigil{width:50px;height:51px}
+.hitFields .removeManual{min-height:17px;color:#f594a4;font-size:11px;padding:0 3px}
+.scanSources,.pickSearch,.pickSearch label,.pickFilter,.pickMeta,.pickMeta label,.pickOriginal,.pickFoot{display:flex;align-items:center;gap:9px}
+.scanSources{flex-direction:column;align-items:stretch}
+.hasFiles .scanSources{flex-direction:row}
+#scanAddManual{background:#173743;color:var(--lime);border:1px solid #33706f;flex:none;font-weight:600;padding:0 15px;min-height:36px}
+#scanAddManual:hover{border-color:var(--lime);background:#204957}
+#shotPicker{width:686px;max-height:min(90dvh,710px);margin-block-start:max(5dvh,calc(50dvh - 355px));overflow:hidden;background:#122134}
+#shotPicker .heading{flex:none;min-height:45px;padding:0 16px}
+.pickTools{padding:13px 16px 0;flex:none}
+.pickSearch label{flex:1;background:#0b1726;border:1px solid #334a60;border-radius:5px;color:var(--muted);padding:0 10px}
+.pickSearch input{width:100%;border:0;background:transparent;padding:0;color:var(--ink)}
+#pickReset{font-size:12px;color:var(--cyan);padding:0 4px}
+.pickFilter{margin-top:8px;gap:6px;font-size:13px}
+.pickFilter span{font-weight:600;color:#aec4d9;margin-right:6px}
+.pickFilter button{flex:1;min-height:30px;background:#172b40;border-color:#2a4158;color:var(--tag,var(--qual,#c8d9ec));gap:4px;padding:0 3px}
+.pickFilter button[aria-pressed=true]{background:color-mix(in srgb,var(--tag,var(--qual,var(--lime))) 16%,#122333);border-color:var(--tag,var(--qual,var(--lime)));color:var(--tag,var(--qual,var(--lime)));font-weight:700}
+.pickMeta{padding:9px 16px;color:#a7bad0;font-size:12px}
+#pickLv{height:29px}
+.pickOriginal canvas{width:50px;height:50px;border-radius:4px}
+#pickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:1px 16px 14px;flex:0 1 auto}
+.pickTile{justify-content:flex-start;gap:8px;min-height:60px;padding:6px 8px;text-align:left;background:#0c1929;border:1px solid #293f54;border-radius:6px}
+.pickTile:hover:not(:disabled),.pickTile.current{border-color:var(--qual);background:#1a3048}
+.pickTile .sigil{width:37px;height:39px}
+.pickTile .cardArt{width:31px;height:31px}
+.pickTile strong{color:var(--qual);font-size:13px}
+.pickTile small{display:block;font-size:11px;color:#9badc2;margin-top:2px}
+.pickTile>.ico{margin-left:auto;color:var(--lime)}
+.pickNone{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px 0}
+.pickFoot{border-top:1px solid var(--rule);justify-content:space-between;font-size:12px;padding:10px 16px;color:#b4d7dc;flex:none}
+@media(max-width:720px){
+ #pickGrid{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:10px}
+ .pickTools,.pickMeta,.pickFoot{padding-inline:10px}
+ .pickTile{padding:5px;gap:5px}
+ .pickTile>.ico{display:none}
+}
+@media(max-width:490px){
+ #pickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pickFilter{gap:4px}
+ .pickFilter button{font-size:12px;gap:2px}
+ .pickFilter span{margin-right:1px;font-size:12px}
+ .pickFilter button svg{display:none}
+ #scanAddManual{padding:0 8px;gap:4px}
+ .scanSources{gap:6px}
+ .hitFields .hitName{padding:0 4px;font-size:12px}
+ .manualHit .sigil{width:42px;height:45px}
+}
+.hitFields small{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:#90a5bd;font-size:11px}
+.hitFields i{color:#93cec6}
+.unknown .hitFields i{color:#ffd794}
+#scanOptions{flex:1;gap:13px;flex-wrap:wrap}
+#importMode{height:32px}
+#scanOutcome{margin-left:auto;margin-right:4px;color:var(--lime);font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:710px){
+ #readCards{grid-template-columns:1fr}
+ #modal:has(#cardReader) #modalBody{padding:10px 11px}
+ #modal:has(#cardReader) #modalFoot{padding:9px 11px}
+ #scanOptions{flex-basis:100%;gap:6px 9px}
+ #scanOptions select{font-size:12px;padding:0 4px}
+ #scanOutcome{font-size:12px;margin-right:0}
+ .hasFiles #cardDrop small{display:none}
+ .hasFiles #cardDrop{min-height:37px}
+ .readCard{padding:6px 8px;gap:7px}
+ .readThumb canvas{width:51px;height:51px}
+ .hitFields{grid-template-columns:minmax(0,1fr) 64px}
+ .scanPrivacy{font-size:11px}
+}
+@media(max-width:390px){.scanLaunch .ico{display:none}#leftHead{padding-inline:9px}#cardDrop{gap:8px;min-height:115px}#cardDrop small{font-size:11px}.readThumb canvas{width:45px;height:45px}}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1320">
+<meta name="description" content="虚环芯盒配卡器，选择芯盒、机体和心得卡，比较出战人数、开格顺序与摆放收益。玩家自制，数据在本机计算。"><title>虚环 · 芯盒配卡器</title><style>/*STYLE*/</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true"><path d="M6 9h11l8 21 9-23h10L29 41h-9Z" fill="#57ffe3"/><path d="M4 27C-1 38 45 23 45 13" stroke="#fff" stroke-width="3"/><path d="M24 2l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z" fill="#fff"/></svg><div><h1>芯盒配卡器</h1><small>虚环　/　CORE BOX</small></div></div><div id="setup"></div><nav id="nav"><button id="settingsLink" data-a="settings" class="flat">更多设置</button>
+<a class="authorLink" href="https://space.bilibili.com/3044745" target="_blank" rel="noopener noreferrer">
+<span>by：<b>猫猫鲨鱼牙</b></span> <span>虚环ID：<b>请虚环实装弥月</b></span>
+<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a></nav></header>
+<main>
+<aside class="pane left"><div class="heading" id="leftHead"></div><div class="filter"><div class="searchTools"><label id="finder"><span id="findIcon"></span><input type="search" id="query" placeholder="搜索卡名或效果" aria-label="搜索心得卡"></label><div id="qualityBox"></div></div><div id="filters"></div></div><div id="cards" class="scroll"></div><div id="bagFoot"></div></aside>
+<section class="center"><div id="toolbar"></div><div id="modebar"></div><div id="boardWrap"></div><div id="legend"></div><div id="roster"></div><div id="solver"></div></section>
+<aside class="pane right"><div class="heading" id="rightHead"></div><div id="report" class="scroll"></div></aside>
+</main>
+<footer><span id="context"></span><span>本地计算　·　实际效果以游戏内为准</span></footer>
+<dialog id="releasePrompt" aria-labelledby="releaseTitle" aria-describedby="releaseFeature">
+ <div class="releaseTop"><span id="releaseMark" aria-hidden="true"></span><div>
+  <h2 id="releaseTitle">芯盒配卡器更新日志</h2>
+  <time id="releaseTime"></time>
+ </div></div>
+ <div class="releaseBody scroll">
+  <h3 id="releaseFeature"></h3>
+  <ul id="releaseItems"></ul>
+  <p>网页版及本地版均已同步更新。</p>
+ </div>
+ <button type="button" id="releaseAck" class="accent" autofocus>我知道了</button>
+</dialog>
+<dialog id="followPrompt" aria-labelledby="followTitle" aria-describedby="followText">
+<svg class="bunnyMark" viewBox="0 0 144 114" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="bunnyFur" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#235463"/><stop offset="1" stop-color="#103543"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 37v12m-6-6h12m100 26v10m-5-5h10" stroke="#71f6da" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M121 22q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M20 73q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" fill="#ffd88f"/>
+  <path d="M72 17c-6-7-16 2 0 12 16-10 6-19 0-12Z" fill="#ff9fbe"/>
+  <path d="M48 46C37 29 33 9 42 6c9-3 18 15 22 34q8-1 16 0c4-19 13-37 22-34 9 3 5 23-6 40 10 6 15 16 15 29 0 18-16 26-39 26s-39-8-39-26c0-13 5-23 15-29Z" fill="url(#bunnyFur)" stroke="#64f7d3" stroke-width="3.3" stroke-linejoin="round"/>
+  <path d="M54 43C47 31 41 14 45 14s10 14 13 27Zm36 0c7-12 13-29 9-29s-10 14-13 27Z" fill="#ffaccc"/>
+  <path d="M52 68q4-8 9 0m22 0q5-8 9 0M64 76q4 6 8 0 4 6 8 0" stroke="#eafffb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M69 72q3-2 6 0-3 6-6 0Z" fill="#ffb5cf"/>
+  <g fill="#ff95b7"><ellipse cx="49" cy="76" rx="5.5" ry="2.8"/><ellipse cx="95" cy="76" rx="5.5" ry="2.8"/></g>
+  <path d="M44 98c-1-11 15-13 17-2 2 11-16 12-17 2Zm56 0c1-11-15-13-17-2-2 11 16 12 17 2Z" fill="#1b4754" stroke="#64f7d3" stroke-width="3"/>
+</svg>
+<h2 id="followTitle">关注弥月Mizuki兔</h2>
+<p id="followText">关注弥月Mizuki谢谢兔</p>
+<div class="followActions">
+<button type="button" class="sub" id="neverRemind">以后不再提醒</button>
+<a class="accent" id="visitMizuki" href="https://space.bilibili.com/1789460279" target="_blank" rel="noopener noreferrer">现在就去关注！</a>
+</div>
+</dialog>
+<dialog id="modal"><div class="heading" id="modalHead"></div><div id="modalBody" class="scroll"></div><div id="modalFoot"></div></dialog><div id="notice" role="status"></div>
+<input type="file" hidden id="unitFile" accept="image/*"><template id="license"><pre><!--LICENSE--></pre></template>
+<script>const DB=/*DATA*/;
+/*ENGINE*/
+/*UI*/
+</script></body></html>

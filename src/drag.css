@@ -1,0 +1,50 @@
+.searchTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+#finder,#finder input{min-width:0}
+#finder{gap:6px;padding:0 8px}
+#finder input{font-size:13px;height:33px}
+#qualityBox select{height:100%;font-size:13px;padding:0 5px 0 9px;color:var(--ink)}
+#matchCount{font-size:12px;color:var(--muted)}
+.cardInfo .name strong,.tile.card b,.placed strong,.swap,.qualityName{color:var(--qual)}
+.cardArt{object-fit:contain;display:block;pointer-events:none;user-select:none}
+.sigil .cardArt{width:36px;height:36px;margin-bottom:2px}
+.cardIntro .cardArt{width:41px;height:41px}
+.tile.card .cardArt{width:clamp(16px,5.8cqw,36px);height:clamp(16px,5.8cqw,36px);max-height:43%;max-width:62%;flex-shrink:1;min-height:0}
+.fallbackArt{display:grid;place-items:center;min-height:0}
+.tile.card .fallbackArt svg{height:clamp(14px,4.3cqw,26px);width:auto}
+
+
+.center{container-type:inline-size}
+#modebar .flat{padding-inline:4px;gap:4px}
+#modebar .muted{white-space:nowrap;font-size:12px}
+#legend{gap:clamp(6px,2.6cqw,18px);min-height:37px}
+#legend .manualTools{gap:4px}
+#legend .manualTools button{color:var(--cyan);font-size:12px;min-height:18px;padding:0 4px}
+.dragHint{color:#7fd9ce}
+.tile:is(.card,.hero,.generic){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.tile.lifting{opacity:.32;filter:grayscale(.5)}
+.repositioning,.repositioning *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.tile.dragGhost{position:absolute;inset:auto;pointer-events:none;z-index:31;opacity:.86;border-color:var(--lime);box-shadow:0 10px 30px #0009,0 0 0 2px #50f6cf55;will-change:transform}
+.dropMark{z-index:7;border:2px dashed var(--lime);border-radius:9px;background:#50f6cf30;box-shadow:0 0 12px #50f6cf55;pointer-events:none}
+.dropMark.denied,.dragGhost.denied{border-color:#ff8494;box-shadow:0 0 0 2px #ff849444}
+.dropMark.denied{background:#ff586433}
+@container (max-width:490px){
+ #modebar{gap:4px;padding:0 9px}
+ #modebar .muted{margin:0;font-size:11px}
+ #modebar .seg button{padding:0 6px}
+ #modebar .flat{font-size:12px;padding:0 3px}
+ #legend{font-size:11px}
+ #legend span{gap:3px}
+}
+@container (max-width:425px){
+ #modebar>.muted{display:none}
+ #legend{gap:8px;padding-block:7px}
+ #legend .manualTools{gap:2px}
+ #legend .manualTools button{font-size:11px;padding:0 2px}
+ .tile.card b{font-size:clamp(9px,2.7cqw,12px)}
+}
+@container (max-width:370px){
+ #modebar .flat svg,.dragHint{display:none!important}
+ #modebar .flat{font-size:11px}
+ #legend{gap:5px}
+ #legend:has(.manualTools)>span:nth-child(2){display:none}
+}
