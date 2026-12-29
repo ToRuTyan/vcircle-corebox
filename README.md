@@ -39,6 +39,6 @@ node test.cjs
 
 ## 参考与致谢
 
-感谢 [Kira-Queen7/VCircle_CoreBox_Helper](https://github.com/Kira-Queen7/VCircle_CoreBox_Helper) 和 [UtsumiEr1c3/VCircle_optimizer](https://github.com/UtsumiEr1c3/VCircle_optimizer)。相关许可见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+相关许可见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
 
 本项目为玩家自制工具，与游戏官方无隶属关系。游戏名称、角色、图标等素材归各自权利人所有。
