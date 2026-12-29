@@ -1,0 +1,1918 @@
+{
+  "characters": [
+    {
+      "name": "星瞳",
+      "ipName": "星瞳",
+      "modelName": "杀戮天使"
+    },
+    {
+      "name": "七海",
+      "ipName": "七海Nana7mi",
+      "modelName": "鲨鱼武士"
+    },
+    {
+      "name": "扇宝",
+      "ipName": "扇宝",
+      "modelName": "流浪拳手"
+    },
+    {
+      "name": "恬豆",
+      "ipName": "恬豆发芽了",
+      "modelName": "宫廷法师"
+    },
+    {
+      "name": "雫lulu",
+      "ipName": "雫るる",
+      "modelName": "流浪剑士"
+    },
+    {
+      "name": "东爱璃",
+      "ipName": "东爱璃Lovely",
+      "modelName": "月亮圣徒"
+    },
+    {
+      "name": "塔菲",
+      "ipName": "永雏塔菲",
+      "modelName": "人偶之王"
+    },
+    {
+      "name": "折原露露",
+      "ipName": "折原露露",
+      "modelName": "荒野鹿王"
+    },
+    {
+      "name": "雪糕",
+      "ipName": "雪糕cheese",
+      "modelName": "奇思妙手"
+    },
+    {
+      "name": "早稻叽",
+      "ipName": "早稻叽",
+      "modelName": "光之恶魔"
+    },
+    {
+      "name": "白神遥",
+      "ipName": "白神遥Haruka",
+      "modelName": "幸运海豹"
+    },
+    {
+      "name": "宣小纸",
+      "ipName": "宣小纸不怕火",
+      "modelName": "挽歌骑士"
+    },
+    {
+      "name": "伊万",
+      "ipName": "伊万酱哒油",
+      "modelName": "街头炸弹"
+    }
+  ],
+  "styles": [
+    {
+      "characterName": "星瞳",
+      "name": "七杀",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "会心",
+        "闪避"
+      ],
+      "recommendedPositions": [
+        1,
+        3
+      ],
+      "roles": [
+        "输出",
+        "爆发"
+      ],
+      "coreMove": "魔瞳降世",
+      "description": "- 推荐属性：会心\\闪避\n- 初始被动：小星星\n战斗开始时，获得@(args:passive/990003001/1/nSmallStarInitCnt|int)层星星，每层+@(args:token/3001/Block|int)自身格挡值与闪避值。\n- 战斗定位：输出 / 爆发\n- 推荐站位：1号位、3号位\n- 核心招式：魔瞳降世\n第3回合我方行动开始时，无论身处几号位，消耗所有行动值登场释放追击/连携追击，对敌人造成2256%攻击力的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "星瞳",
+      "name": "破军",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "破招"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "输出",
+        "连携"
+      ],
+      "coreMove": "瞳话主义",
+      "description": "- 推荐属性：破招\n- 初始被动：小黑星\n己方队伍每消耗1行动值，获得@(args:passive/990003021/1/fpBlockStarPerAP|int)层黑星，每层黑星使自身攻击力+@(args:token/3002/AtkPct|percent0)。\n- 战斗定位：输出 / 连携\n- 推荐站位：2号位、3号位\n- 核心招式：瞳话主义\n自身或队友破防对手时，若本场战斗累积消耗的黑星小于3，则消耗所有黑星释放额外追击/连携追击，造成700%攻击力的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "七海",
+      "name": "心之渊",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "恢复"
+      ],
+      "coreMove": "脆鲨，启动！",
+      "description": "- 推荐属性：格挡\n- 初始被动：压力\n每损失@(args:passive/990004001/1/fpGuardLossTrgRat|percent0)抗压获得@(args:passive/990004001/1/nGainCnt|int)层脆鲨，每层脆鲨使自身格挡值+@(args:token/4001/BlockPct|percent0)，最高不超过100%。\n- 战斗定位：承伤 / 恢复\n- 推荐站位：1号位\n- 核心招式：脆鲨，启动！\n自身破防时，消耗所有脆鲨释放反击，造成（500%+脆鲨消耗*@(args:=ref(\"passive/990004005/1/fpDmgAddRatio\")*4|percent0)）攻击力的伤害，然后再造成1次125%攻击力的直伤伤害，并恢复自身最大抗压@(args:passive/990004005/1/fpBaseHealRatio|percent0)。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "七海",
+      "name": "鲨之海",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "破招"
+      ],
+      "recommendedPositions": [
+        2
+      ],
+      "roles": [
+        "输出",
+        "连携"
+      ],
+      "coreMove": "冲破桎梏",
+      "description": "- 推荐属性：破招\n- 初始被动：鲨意\n造成破招与直伤伤害时，获得@(args:passive/990004021/1/fpGainCnt|int)层撕咬。若处于1号位，每层撕咬-@(args:=-ref(\"passive/990004021/1/fpDmgReduceRatio\")|percent0)的攻击力，若处于2号位，每层撕咬+@(args:token/4002/AtkPct|percent0)攻击力。\n- 战斗定位：输出 / 连携\n- 推荐站位：2号位\n- 核心招式：冲破桎梏\n当自身撕咬层数首次大于等于@(args:passive/990004025/1/fpThCnt|int)层时，释放强大的追击/连携追击，造成550%攻击力的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "扇宝",
+      "name": "铁壁",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡",
+        "闪避"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "增益"
+      ],
+      "coreMove": "火箭上勾拳",
+      "description": "- 推荐属性：格挡/闪避\n- 初始被动：蓄势\n每闪避@(args:passive/990005001/1/EvadePerStack|int)次，获得@(args:passive/990005001/1/TokenGain|int)层内劲，每层内劲+@(args:token/5001/Block|int)的自身格挡值。\n- 战斗定位：承伤 / 增益\n- 推荐站位：1号位\n- 核心招式：火箭上勾拳\n累计消耗@(args:passive/990005005/1/TokenUseCost|int)层内劲后，下一次出手时释放追击，造成攻击力1020%的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "扇宝",
+      "name": "霸摔",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "任意"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "控制",
+        "位移"
+      ],
+      "coreMove": "霸王摔投",
+      "description": "- 推荐属性：任意\n- 初始被动：攻势\n连携攻击/连携追击时，获得@(args:passive/990005021/1/TokenGain|int)层拳势，每层拳势+@(args:token/5002/Crush|int)的全队破招值。\n- 战斗定位：控制 / 位移\n- 推荐站位：2号位、3号位\n- 核心招式：霸王摔投\n对手2号位抗压首次小于等于（@(args:passive/990005025/1/extraPer|int)%+拳势*@(args:passive/990005025/1/HpPctPerToken|int)%）时，释放追击/连携追击，登场造成300%攻击力的直伤伤害，并强制对方1号位选手退场。\n若对手仅有1名参数选手，则对手抗压首次小于等于（@(args:passive/990005025/1/extraPer|int)%+拳势*@(args:passive/990005025/1/HpPctPerToken|int)%）时，释放追击/连携追击。造成600%攻击力的直伤伤害。\n此招式每场战斗只能释放1次，释放后不再获得拳势。"
+    },
+    {
+      "characterName": "恬豆",
+      "name": "战豆",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "会心",
+        "破招"
+      ],
+      "recommendedPositions": [
+        2
+      ],
+      "roles": [
+        "伤害",
+        "增益"
+      ],
+      "coreMove": "头脑风暴",
+      "description": "- 推荐属性：会心 / 破招\n- 初始被动：洞察\n自身连携攻击命中敌人时，获得@(args:passive/990006001/1/nGainCnt|int)层宇宙，每个宇宙使全队闪避值+@(args:token/6001/Dodge|int)。\n- 战斗定位：伤害 / 增益\n- 推荐站位：2号位\n- 核心招式：头脑风暴\n自身处于2/3号位且宇宙大于等于@(args:passive/990006005/1/fpThCnt|int)层时，下一次连携攻击改为释放连携追击，造成1100%攻击力的直伤伤害，并且消耗全部宇宙。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "恬豆",
+      "name": "奶豆",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "闪避"
+      ],
+      "recommendedPositions": [
+        1,
+        2
+      ],
+      "roles": [
+        "承伤",
+        "位移"
+      ],
+      "coreMove": "豆破苍穹",
+      "description": "- 推荐属性：闪避\n- 初始被动：试探\n每次在1号位登场时，自身获得@(args:passive/990006021/1/nGainCnt|int)层豆蔻，每层使自身闪避值+@(args:passive/990006021/1/fpGainPerCnt|int)。\n- 战斗定位：承伤 / 位移\n- 推荐站位：1号位、2号位\n- 核心招式：豆破苍穹\n自身或队友破防时，登场并恢复全队最大抗压@(args:passive/990006025/1/fpBaseHealRatio|percent0)+豆蔻层数*@(args:passive/990006025/1/fpSelfHealPerRatio|percent0)，最多可恢复65%。\n此招式每场战斗只能释放@(args:passive/990006025/1/nTriggerCnt|int)次。"
+    },
+    {
+      "characterName": "雫lulu",
+      "name": "砥牙",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "任意"
+      ],
+      "recommendedPositions": [
+        3
+      ],
+      "roles": [
+        "承伤",
+        "恢复"
+      ],
+      "coreMove": "牙败！",
+      "description": "- 推荐属性：任意\n- 初始被动：牙仙\n自身抗压大于0时，牙仙固定跟随1号位选手，并将其受到@(args:passive/990007001/1/fpDmgTransferRatio|percent0)的抗压伤害，翻倍转移到自身。\n- 战斗定位：承伤 / 恢复\n- 推荐站位：3号位\n- 核心招式：牙败！\n自身抗压首次耗尽时，消耗牙仙登场释放反击/连携追击，造成550%攻击力的直伤伤害，并恢复1号位100%伤害量的抗压值。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "雫lulu",
+      "name": "武牙",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "闪避",
+        "会心"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "输出",
+        "增益"
+      ],
+      "coreMove": "多动症",
+      "description": "- 推荐属性：闪避 / 会心\n- 初始被动：鸣鞘\n每次进入1号位时，获得@(args:passive/990007021/1/fpGainCnt|int)层刃魂，每层使自身伤害+@(args:token/7001/AtkMulti|percent1)。\n- 战斗定位：输出 / 增益\n- 推荐站位：1号位\n- 核心招式：多动症\n每回合我方行动点耗尽时，登场使刃魂层数翻倍。回合3释放此招式时，可额外获得@(args:passive/990007025/1/fpMinApGain|int)行动值。"
+    },
+    {
+      "characterName": "东爱璃",
+      "name": "圣恩",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "输出"
+      ],
+      "coreMove": "道理裁决",
+      "description": "- 推荐属性：格挡\n- 初始被动：圣衣\n自身首次登场时获得@(args:passive/990008001/1/nHolyClothInitCnt|int)层圣衣。受到任意伤害时消耗@(args:passive/990008001/1/fpHolyClothUseCnt|int)层圣衣，减免@(args:passive/990008001/1/fpDmgReduceRatio|percent0)本次伤害。\n- 战斗定位：承伤 / 输出\n- 推荐站位：1号位\n- 核心招式：道理裁决\n累计消耗@(args:passive/990008005/1/fpHolyClothCostTh|int)层圣衣时，释放反击造成950%的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "东爱璃",
+      "name": "王道",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "任意"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "辅助",
+        "位移"
+      ],
+      "coreMove": "王道Idol",
+      "description": "- 推荐属性：任意\n- 初始被动：前偶像\n1号位选手受到伤害时，@(args:passive/990008021/1/fpTriggerChance|percent0)概率获得@(args:passive/990008021/1/fpGainCnt|int)层闪耀，每层闪耀为1号位角色提供@(args:token/8002/DamageReduce|percent1)减伤。\n- 战斗定位：辅助 / 位移\n- 推荐站位：2号位、3号位\n- 核心招式：王道Idol\n队伍总闪耀大于等于@(args:passive/990008025/1/fpThCnt|int)层后，队友释放核心招式时自身释放追击，造成600%攻击力的直伤伤害，释放该技能后，闪耀提供的强化效果提升100%。\n此招式每场战斗只能释放@(args:passive/990008025/1/fpExtraAtkLimitCnt|int)次。"
+    },
+    {
+      "characterName": "塔菲",
+      "name": "不灭之塔",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "输出"
+      ],
+      "coreMove": "打喵拳",
+      "description": "- 推荐属性：格挡\n- 初始被动：抗压喵\n塔菲闪避强制为0。当自身抗压值百分比大于对手时，获得菲柱喵，基础格挡值+@(args:passive/990009031/1/fpGuardAddPct|percent0)；否则（含相等）获得玉玉喵，基础格挡值-@(args:passive/990009031/1/fpGuardReducePct|percent0)。\n- 战斗定位：承伤 / 输出\n- 推荐站位：1号位\n- 核心招式：打喵拳\n若单回合内，敌我双方累计消耗@(args:passive/990009035/1/nThCnt|int)点行动值时自身处于【菲柱喵】状态，则该回合结束时释放追击，造成650%攻击力的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "塔菲",
+      "name": "至高之塔",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "任意"
+      ],
+      "recommendedPositions": [
+        2
+      ],
+      "roles": [
+        "输出",
+        "爆发"
+      ],
+      "coreMove": "菲神睁眼",
+      "description": "- 推荐属性：任意\n- 初始被动：加油喵\n塔菲闪避强制为0，连携值上限提高至@(args:=100+ref(\"passive/990009011/1/fpMaxAddAmount\")|int)%，所有招式被【封印】，无法释放。\n- 战斗定位：输出 / 爆发\n- 推荐站位：2号位\n- 核心招式：菲神睁眼\n自身触发连携攻击时，塔菲会以完全体登场，恢复@(args:passive/990009015/1/fpGainCnt|int)点行动值并解除所有招式与被动的【封印】，持续一回合。"
+    },
+    {
+      "characterName": "折原露露",
+      "name": "大馋麂子",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "会心"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "控制"
+      ],
+      "coreMove": "麂不择食",
+      "description": "- 推荐属性：会心\n- 初始被动：饥饿\n进入战斗时，折原露露获得@(args:passive/990010001/1/nInitCnt|int)层饥饿，每层使会心值+@(args:token/10001/Focus|int)。触发会心时，转移@(args:passive/990010001/1/nTransCnt|int)层饥饿给对手。\n- 战斗定位：承伤 / 控制\n- 推荐站位：1号位\n- 核心招式：麂不择食\n当对手在场角色持有不少于@(args:passive/990010005/1/nEatTh|int)层饥饿时，释放追击吞吃该角色，然后自身当前攻击力与最大抗压-@(args:passive/990010005/1/fpNerfRatioAtk|percent0)。\n若对方只有1名角色，则吞吃该角色后马上吐出该角色，造成1140%攻击的伤害。\n此招式每场战斗只能释放@(args:passive/990010005/1/nEatLimit|int)次。"
+    },
+    {
+      "characterName": "折原露露",
+      "name": "好大哥",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "破招"
+      ],
+      "recommendedPositions": [
+        2
+      ],
+      "roles": [
+        "输出",
+        "恢复"
+      ],
+      "coreMove": "吞天食地",
+      "description": "- 推荐属性：破招\n- 初始被动：忠肝\n自身触发连携攻击与吞吃队友时，获得@(args:passive/990010021/1/nGainCnt|int)层义气，每层使破招值+@(args:passive/990010021/1/fpGainPerCnt|int)。\n- 战斗定位：输出 / 恢复\n- 推荐站位：2号位\n- 核心招式：吞天食地\n吞吃队友时，若已经吞吃过队友，则释放追击，造成650%攻击力的直伤伤害。\n该招式每场战斗只能释放1次。\n\n折原露露可通过招式患难相随吞吃队友。\n\n患难相随：自身释放连携攻击时，若自身破招属性是我方中最高，则登场吞吃在场队友，并且自身攻击力/最大抗压/全部对抗属性+@(args:passive/990010023/1/fpGainRatio|percent0)。"
+    },
+    {
+      "characterName": "雪糕",
+      "name": "运筹帷幄",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "破招",
+        "会心"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "伤害",
+        "增益"
+      ],
+      "coreMove": "屠龙",
+      "description": "- 推荐属性：破招/会心\n- 初始被动：长生劫\n雪糕在2/3号位时，自身破招/会心属性下降50%，并为1号位角色提供自身25%的破招/会心属性。我方破招/会心时落黑子·策，敌方格挡/闪避时落白子·策。\n- 战斗定位：伤害 / 增益\n- 推荐站位：2号位、3号位\n- 核心招式：屠龙\n当雪糕出手时，若黑子·策数量首次大于等于@(args:=ref(\"passive/990011025/1/fpThCnt3\")+1|int)时，则雪糕释放连携追击登场，造成1280%攻击力的伤害，并消耗全部黑子·策与白子·策。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "雪糕",
+      "name": "以身入局",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "闪避",
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "增益"
+      ],
+      "coreMove": "博弈",
+      "description": "- 推荐属性：闪避/格挡\n- 初始被动：人生如棋\n雪糕在1号位时，敌我双方消耗行动值有50%概率触发落子。\n落子：我方触发落白子·御，敌方触发落黑子·御。每枚白子·御使2/3号位角色伤害+@(args:token/11002/SupportAtk|percent0)，每枚黑子·御使1号位角色伤害减免+@(args:token/11001/DamageReduce|percent0)。\n- 战斗定位：承伤 / 增益\n- 推荐站位：1号位\n- 核心招式：博弈\n雪糕处于1号位时，受到抗压伤害时，该伤害的@(args:=(ref(\"passive/990011005/1/fpDmg2\")+ref(\"passive/990011005/1/fpDmg3\"))/(ref(\"passive/990011005/1/fpDmg1\")+ref(\"passive/990011005/1/fpDmg2\")+ref(\"passive/990011005/1/fpDmg3\"))|percent0)会分流队友，自身承受该伤害的30%。破防时，会与3号位队友换位，消耗全部落子，为该队友恢复消耗落子总数*@(args:passive/990011005/1/fpGrdRat1|percent0)的抗压。释放该招式后，雪糕失去人生如棋的被动效果。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "早稻叽",
+      "name": "怠惰之罪",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "无"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "减益",
+        "斩杀"
+      ],
+      "coreMove": "梦境收割",
+      "description": "- 推荐属性：无\n- 初始被动：慵懒\n自身连携攻击/噩梦连击/噩梦连击+命中时，为目标添加@(args:passive/990012021/1/nTokenAddTarget|int)层睡意，每层使目标伤害加成@(args:token/9005/AtkMulti|percent0)。\n- 战斗定位：减益 / 斩杀\n- 推荐站位：2号位、3号位\n- 核心招式：梦境收割\n第@(args:passive/990012025/1/fTriggerRoundCnt|int)回合结束时，若自身处于1号位，扣除当前同接@(args:passive/990012025/1/fpHpCostSelfRat|percent0)释放追击，造成1350%攻击力的伤害，若对方同接小于等于@(args:passive/990012025/1/fpZhanShaBasicRat|percent0)，则对对方同接造成致命的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "早稻叽",
+      "name": "贪婪之罪",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "会心",
+        "破招"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "恢复"
+      ],
+      "coreMove": "直面恐惧",
+      "description": "- 推荐属性：会心 / 破招\n- 初始被动：小恶魔\n战斗开始时扣除最大抗压的@(args:passive/990012001/1/fpGrdSelfRat|percent0)，获得@(args:passive/990012001/1/nCntToken|int)层恶魔，每层使自身命中时恢复最大抗压的@(args:passive/990012001/1/fpGrdSelfMul|percent1)。\n- 战斗定位：承伤 / 恢复\n- 推荐站位：1号位\n- 核心招式：直面恐惧\n我方同接首次小于等于@(args:passive/990012005/1/fpHpSelfRat|percent0)时，若自身处于1号位，则释放追击，造成3段200%攻击力的伤害与1段400%攻击力的直伤伤害。若前3段伤害触发过破招，则最后一段直伤伤害提升至800%攻击力。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "白神遥",
+      "name": "傻子前辈",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "任意"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "增益"
+      ],
+      "coreMove": "豹豹常数",
+      "description": "- 推荐属性：任意\n- 初始被动：可爱豹击\n我方开始行动时，获得@(args:passive/990013001/1/Token1|int)或@(args:passive/990013001/1/Token2|int)层豹击率，每层使全队伤害加成+@(args:token/13001/AtkMulti|percent1)。\n- 战斗定位：承伤 / 增益\n- 推荐站位：1号位\n- 核心招式：豹豹常数\n当豹击率达到@(args:passive/990013005/1/TokenUse|int)层时，释放追击，造成923%攻击力的伤害，并且自身获得豹豹常数光环。\n此招式每场战斗只能释放1次。\n\n豹豹常数光环：白神遥在1号位时，双方1号位角色特殊资源的效果全部无效。"
+    },
+    {
+      "characterName": "白神遥",
+      "name": "幸运豹豹",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "会心",
+        "破招"
+      ],
+      "recommendedPositions": [
+        2,
+        3
+      ],
+      "roles": [
+        "输出",
+        "连携"
+      ],
+      "coreMove": "反乳豹宣言",
+      "description": "- 推荐属性：会心 / 破招\n- 初始被动：豹言暴语\n敌我双方触发破招/会心时，触发角色获得@(args:passive/990013021/1/fpGainCnt|int)层豹复心。白神遥自身的豹复心，每层使伤害加成+@(args:token/13002/AtkMulti|percent0)。\n- 战斗定位：输出 / 连携\n- 推荐站位：2号位、3号位\n- 核心招式：反乳豹宣言\n自身的豹复心层数首次大于等于@(args:passive/990013025/1/fpThCnt|int)时，释放连携追击，造成705%攻击力的伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "宣小纸",
+      "name": "不灭之纸",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "恢复"
+      ],
+      "coreMove": "纸争朝夕",
+      "description": "- 推荐属性：格挡\n- 初始被动：纸历\n首次登场时获得@(args:passive/990018001/1/fpGainCnt|int)层真纸棒，每层使格挡值+@(args:token/18001/Block|int)。每次受到伤害时扣除@(args:passive/990018001/1/nCostCnt|int)层。\n- 战斗定位：承伤 / 恢复\n- 推荐站位：1号位\n- 核心招式：纸争朝夕\n每消耗10层真纸棒时，释放反击，造成620%攻击力的伤害，并且恢复自身最大抗压@(args:passive/990018005/1/fpBaseHealRatio|percent0)的抗压。"
+    },
+    {
+      "characterName": "宣小纸",
+      "name": "冲锋之骑",
+      "styleId": 2,
+      "recommendedAttributes": [
+        "会心"
+      ],
+      "recommendedPositions": [
+        2
+      ],
+      "roles": [
+        "输出",
+        "斩杀"
+      ],
+      "coreMove": "骑士对决",
+      "description": "- 推荐属性：会心\n- 初始被动：骑士精神\n己方首次进入破防时，宣小纸获得@(args:passive/990018021/1/nGainCnt|int)层信条。每层使会心值+@(args:token/18002/Focus|int)。\n- 战斗定位：输出 / 斩杀\n- 推荐站位：2号位\n- 核心招式：骑士对决\n本场战斗最后1次行动后，宣小纸登场对对手释放追击/连携追击，造成1200%攻击力的直伤伤害，随后与敌方全部角色依次进行会心属性的对抗，若全部获胜，则消耗全部信条，对最后1个对手造成1200%攻击力+消耗信条层数*140%的直伤伤害。\n此招式每场战斗只能释放1次。"
+    },
+    {
+      "characterName": "伊万",
+      "name": "街斗士",
+      "styleId": 1,
+      "recommendedAttributes": [
+        "格挡"
+      ],
+      "recommendedPositions": [
+        1
+      ],
+      "roles": [
+        "承伤",
+        "连携"
+      ],
+      "coreMove": "易燃易爆",
+      "description": "- 推荐属性：格挡\n- 初始被动：越战越勇\n伊万破防前，每次格挡获得@(args:passive/990019001/1/nGainCnt|int)层野火，每层使自身减伤+@(args:token/19001/DamageReduce|percent0)\n- 战斗定位：承伤 / 连携\n- 推荐站位：1号位\n- 核心招式：易燃易爆\n同接首次即将归0时，改为扣至1点，然后伊万释放追击/连携追击，造成550%攻击力的直伤伤害，每层野火额外造成40%伤害。若此招式没有击败对手队伍，则直接判定我方本场战斗完败。\n此招式每场战斗只能释放1次。"
+    }
+  ],
+  "boards": [
+    {
+      "name": "村好剑",
+      "kind": 1,
+      "max": 3,
+      "features": [
+        {
+          "name": "初心共鸣",
+          "icon": "10005",
+          "desc": "相邻角色最高意志每提升200点，\n该心得卡 +1★\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "这张心得卡增加1星",
+          "condition": "相邻角色最高意志每提升200点",
+          "id": 2000001
+        },
+        {
+          "name": "百炼成钢",
+          "icon": "10005",
+          "desc": "2号位角色首次登场后，全队驻场增伤提升15%",
+          "short": "2号位角色登场后\n提升全队驻场增伤",
+          "condition": "芯盒中至少有2名角色",
+          "id": 2000031
+        },
+        {
+          "name": "游刃有余",
+          "icon": "10005",
+          "desc": "1号位对抗属性克制对手时，\n对抗结束后该属性值 +25%",
+          "short": "对抗克制时对抗后\n提升对应属性值",
+          "condition": "芯盒总星数达到50星",
+          "id": 2000003
+        }
+      ]
+    },
+    {
+      "name": "三角进攻",
+      "kind": 2,
+      "max": 3,
+      "features": [
+        {
+          "name": "三段论",
+          "icon": "10001",
+          "desc": "芯盒逻辑每提升 240 点，\n会心卡、闪避卡各+1★，\n每张心得卡最多提升5★。\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "会心卡、闪避卡★+1",
+          "condition": "芯盒逻辑每提升240点",
+          "id": 2000007
+        },
+        {
+          "name": "三位一体",
+          "icon": "10001",
+          "desc": "援助增伤+20%。",
+          "short": "提升援助增伤",
+          "condition": "芯盒中至少有3名角色",
+          "id": 2000035
+        },
+        {
+          "name": "三角进攻",
+          "icon": "10001",
+          "desc": "与至少2名角色相邻的心得卡 +10★",
+          "short": "邻接至少2名角色的\n心得卡★+10",
+          "condition": "芯盒中至少有 3 名角色",
+          "id": 2000009
+        }
+      ]
+    },
+    {
+      "name": "区域骑士",
+      "kind": 3,
+      "max": 3,
+      "features": [
+        {
+          "name": "骑士直觉",
+          "icon": "10003",
+          "desc": "队伍感知每提升 300 点，\n破招、格挡心得卡 各+1★，\n每张心得卡最多提升5★。\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "破招卡、格挡卡★+1",
+          "condition": "队伍感知每提升300点",
+          "id": 2000010
+        },
+        {
+          "name": "区域联动",
+          "icon": "10003",
+          "desc": "占用特殊格的角色的驻场增伤 +20%。",
+          "short": "提升驻场增伤",
+          "condition": "角色位于特殊格上",
+          "id": 2000036
+        },
+        {
+          "name": "区域骑士",
+          "icon": "10003",
+          "desc": "位于特殊格上的心得卡各 +4 ★",
+          "short": "特殊格上的\n心得卡★+4",
+          "condition": "芯盒中恰好有 2名角色",
+          "id": 2000012
+        }
+      ]
+    },
+    {
+      "name": "聚光灯",
+      "kind": 4,
+      "max": 1,
+      "features": [
+        {
+          "name": "星光引力",
+          "icon": "10002",
+          "desc": "角色意志每提升200点，\n与该角色相邻的心得卡+1★\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "与该角色相邻的\n心得卡增加1星",
+          "condition": "相邻角色的意志每提升200点",
+          "id": 2000013
+        },
+        {
+          "name": "独领风华",
+          "icon": "10002",
+          "desc": "角色属性增加：\n攻击：+1/★\n抗压：+15/★",
+          "short": "角色从★中获得\n额外的攻击和抗压",
+          "condition": "芯盒中恰好有1名角色",
+          "id": 2000037
+        },
+        {
+          "name": "万众加护",
+          "icon": "10002",
+          "desc": "角色属性增加：\n驻场增伤：+0.1%/★",
+          "short": "角色从★中获得\n额外的驻场增伤",
+          "condition": "芯盒中恰好有1名角色",
+          "id": 2000015
+        }
+      ]
+    },
+    {
+      "name": "合锋破阵",
+      "kind": 5,
+      "max": 3,
+      "features": [
+        {
+          "name": "破阵推演",
+          "icon": "10006",
+          "desc": "队伍感知每提升300 点，\n破招、会心心得卡各+1★，\n每张心得卡最多提升5★。\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "破招卡、会心卡★+1",
+          "condition": "队伍感知每提升300点",
+          "id": 2000016
+        },
+        {
+          "name": "锋芒毕露",
+          "icon": "10006",
+          "desc": "角色属性增加：\n驻场增伤：+0.1%/★\n抗压：+3/★",
+          "short": "角色从★中获得\n额外的驻场增伤和抗压",
+          "condition": "芯盒★到达 100",
+          "id": 2000038
+        },
+        {
+          "name": "合锋破阵",
+          "icon": "10006",
+          "desc": "与位于角落的角色相邻\n的心得卡+5★",
+          "short": "角色位于角落时\n相邻心得卡★+5",
+          "condition": "芯盒中至少有 3 名角色",
+          "id": 2000018
+        }
+      ]
+    },
+    {
+      "name": "芯盒储备B",
+      "kind": 6,
+      "max": 3,
+      "features": [
+        {
+          "name": "离群洞察",
+          "icon": "10007",
+          "desc": "队伍感知每提升 300 点，\n不与角色相邻的心得卡+2★，\n每张心得卡最多提升5★。\n队伍与角色属性增加：\n攻击：+1/★\n抗压：+15/★\n同接：+30/★（第1至50★）\n同接：+60/★（第51★及以后）",
+          "short": "不与角色相邻的\n心得卡★+2",
+          "condition": "队伍感知每提升300点",
+          "id": 2000019
+        },
+        {
+          "name": "芯盒成长",
+          "icon": "10007",
+          "desc": "队伍属性增加：\n同接：+10/★",
+          "short": "队伍从★中获得\n额外的同接",
+          "condition": "",
+          "id": 2000039
+        },
+        {
+          "name": "以守制胜",
+          "icon": "10007",
+          "desc": "使用格挡策略对抗克制时，\n对抗结束后1号位格挡值 +50%",
+          "short": "格挡策略克制时\n首次对抗后提升格挡值",
+          "condition": "芯盒中至少有 3 名角色",
+          "id": 2000021
+        }
+      ]
+    }
+  ],
+  "chess": [
+    {
+      "name": "护体I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "套盾I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "联防I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "反击I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "强盾I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "单防I",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "快闪I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "韧闪I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "齐闪I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "闪击I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "劲闪I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "摇闪I",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "巧击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "久击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "联击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "还击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "强击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "突击I",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "直拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "刚拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "摆拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "崩拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "重拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "烈拳I",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "护体II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "套盾II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "联防II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "反击II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "强盾II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "单防II",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "快闪II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "韧闪II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "齐闪II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "闪击II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "劲闪II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "摇闪II",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "巧击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "久击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "联击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "还击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "强击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "突击II",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "直拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "刚拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "摆拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "崩拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "重拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "烈拳II",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "抱头蹲防",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "心之壁",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "同社情",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "逃跑路线",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "钓鱼",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "连吃带拿",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "绝对专注",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "高能时刻",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "正面压制",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "小巧思",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "轻哼",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "鲸落",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "联动",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "贴贴",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "拼好团",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "年功序列",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "同行者",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "提前待机",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "共情",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "和解",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "背水",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "先手必胜",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "破防追击",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 4,
+      "group": "基础",
+      "rules": []
+    },
+    {
+      "name": "钢铁意志",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2"
+      ]
+    },
+    {
+      "name": "逻辑防卫",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "本卡和相邻格挡卡★+1"
+      ]
+    },
+    {
+      "name": "感知防线",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "同行有其他格挡卡：★+3"
+      ]
+    },
+    {
+      "name": "意志避险",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "同行有其他闪避卡：★+3"
+      ]
+    },
+    {
+      "name": "逻辑走位",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2"
+      ]
+    },
+    {
+      "name": "直觉闪身",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "本卡和相邻闪避卡★+1"
+      ]
+    },
+    {
+      "name": "意志武器",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "本卡和相邻会心卡★+1"
+      ]
+    },
+    {
+      "name": "逻辑瞄准",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "同行有其他会心卡：★+3"
+      ]
+    },
+    {
+      "name": "洞察要害",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2"
+      ]
+    },
+    {
+      "name": "大发明家",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "每名相邻角色、每张同行其他会心卡各给本卡★+2",
+        "芯盒逻辑每满450：本卡★+1"
+      ]
+    },
+    {
+      "name": "意志轰炸",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2"
+      ]
+    },
+    {
+      "name": "锋利逻辑",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "本卡和相邻破招卡★+1"
+      ]
+    },
+    {
+      "name": "洞察破绽",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 1,
+      "group": "变体",
+      "rules": [
+        "同行有其他破招卡：★+3"
+      ]
+    },
+    {
+      "name": "精准格挡",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有格挡卡：本卡及相邻格挡卡★+1",
+        "相邻角色逻辑不低于100：★+2"
+      ]
+    },
+    {
+      "name": "全防住了",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "同行有其他格挡卡：★+4",
+        "相邻角色逻辑不低于200：★+2"
+      ]
+    },
+    {
+      "name": "狮子防守",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有格挡卡：本卡及相邻格挡卡★+1",
+        "相邻角色逻辑不低于300：★+4"
+      ]
+    },
+    {
+      "name": "全面戒备",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+3",
+        "相邻角色逻辑不低于300：★+3"
+      ]
+    },
+    {
+      "name": "灵活走位",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "同列无其他心得卡：★+4",
+        "相邻角色感知不低于200：★+2"
+      ]
+    },
+    {
+      "name": "摸头闪避",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+3",
+        "相邻角色感知不低于120：★+2"
+      ]
+    },
+    {
+      "name": "无法选中",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2",
+        "相邻无心得卡：★+4"
+      ]
+    },
+    {
+      "name": "自在极意",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+3",
+        "相邻角色感知不低于300：★+3"
+      ]
+    },
+    {
+      "name": "心眼",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "同列有其他会心卡：★+4",
+        "相邻角色意志不低于100：★+2"
+      ]
+    },
+    {
+      "name": "意念合一",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+2",
+        "相邻至少2名角色：★+3"
+      ]
+    },
+    {
+      "name": "会心一击",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：★+3",
+        "相邻角色意志不低于300：★+3"
+      ]
+    },
+    {
+      "name": "奖池叠加",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻每有1张会心卡：★+2"
+      ]
+    },
+    {
+      "name": "痛击弱点",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有破招卡：★+4",
+        "相邻角色意志不低于300：★+2"
+      ]
+    },
+    {
+      "name": "记仇",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "同行有其他破招卡：★+5"
+      ]
+    },
+    {
+      "name": "磨刀石",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻有破招卡：本卡及相邻破招卡★+1",
+        "相邻角色意志不低于100：★+2"
+      ]
+    },
+    {
+      "name": "放手一搏",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 2,
+      "group": "变体",
+      "rules": [
+        "相邻无格挡卡：★+3",
+        "相邻角色意志不低于300：★+3"
+      ]
+    },
+    {
+      "name": "抱头蹲防",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "本卡及相邻格挡卡★+2",
+        "相邻角色逻辑不低于400：本卡及相邻格挡卡★+3"
+      ]
+    },
+    {
+      "name": "心之壁",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同行心得卡★+2",
+        "相邻角色意志不低于480：同行格挡卡★+3"
+      ]
+    },
+    {
+      "name": "同社情",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同列格挡卡★+3",
+        "芯盒逻辑每满650：同列格挡卡★+1"
+      ]
+    },
+    {
+      "name": "钓鱼",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻无格挡卡：本卡★+4",
+        "相邻角色最高意志每满350：本卡★+1"
+      ]
+    },
+    {
+      "name": "提前待机",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：本卡★+4",
+        "相邻角色最高逻辑每满300：本卡★+1"
+      ]
+    },
+    {
+      "name": "逃跑路线",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同行恰好2张心得卡：这两张卡★+3",
+        "相邻角色逻辑不低于200：同行闪避卡★+2"
+      ]
+    },
+    {
+      "name": "掌控节奏",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：同行心得卡★+2",
+        "全队总感知每满800：同行闪避卡★+2"
+      ]
+    },
+    {
+      "name": "连吃带拿",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "周围8格有闪避卡：本卡及周围8格心得卡★+2",
+        "本卡★+2，全队总感知每满700再★+1"
+      ]
+    },
+    {
+      "name": "小巧思",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻恰好1张心得卡：本卡和该卡★+3",
+        "芯盒逻辑每满650：本卡★+1"
+      ]
+    },
+    {
+      "name": "贴贴",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻1名角色时本卡★+3，至少2名时★+8",
+        "相邻角色最高感知每满400：本卡★+1"
+      ]
+    },
+    {
+      "name": "讨口子王",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "本卡★+3，相邻有闪避卡再★+3",
+        "相邻角色最高感知每满250：本卡★+1"
+      ]
+    },
+    {
+      "name": "绝对专注",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同列心得卡均为会心卡：同列会心卡★+4",
+        "芯盒逻辑每满600：本卡★+1"
+      ]
+    },
+    {
+      "name": "高能时刻",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：本卡及周围8格心得卡★+2",
+        "相邻角色意志不低于480：本卡及相邻心得卡★+1"
+      ]
+    },
+    {
+      "name": "正面压制",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同行会心卡★+3",
+        "同行有其他会心卡：全盘会心卡★+1"
+      ]
+    },
+    {
+      "name": "联动",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "周围8格有会心卡：本卡及周围8格心得卡★+3",
+        "相邻有角色：本卡★+2"
+      ]
+    },
+    {
+      "name": "先手必胜",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "本卡★+3，同行其他会心卡★+2",
+        "相邻角色最高逻辑每满400：本卡★+2"
+      ]
+    },
+    {
+      "name": "暴言",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "本卡★+2，每相邻1张心得卡再★+2",
+        "相邻角色最高逻辑每满350：本卡及相邻破招卡★+1"
+      ]
+    },
+    {
+      "name": "中门对狙",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同列心得卡★+2",
+        "全队总感知每满800：同行破招卡★+1"
+      ]
+    },
+    {
+      "name": "鲸落",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "本卡及周围8格心得卡★+2",
+        "相邻角色最高感知每满500：本卡及周围8格破招卡★+1"
+      ]
+    },
+    {
+      "name": "限流",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "同列恰好2张心得卡：这两张卡★+3",
+        "全队总感知每满400：本卡★+1"
+      ]
+    },
+    {
+      "name": "年功序列",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 3,
+      "group": "变体",
+      "rules": [
+        "相邻有角色：全盘破招卡★+1",
+        "全队感知达到600：全盘心得卡★+1",
+        "全队感知达到1500：全盘心得卡★+1"
+      ]
+    },
+    {
+      "name": "不内耗",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "相邻有角色：★+9",
+        "相邻角色最高意志每满300：同行心得卡★+1"
+      ]
+    },
+    {
+      "name": "受击反馈",
+      "attribute": "格挡",
+      "tag": 1,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "本卡及周围8格内的格挡卡★+5",
+        "相邻角色最高逻辑每满300：本卡及周围8格内的格挡卡★+1"
+      ]
+    },
+    {
+      "name": "闪闪发光",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "本卡及周围8格心得卡★+4",
+        "相邻角色最高感知每满150：本卡及周围8格心得卡★+1"
+      ]
+    },
+    {
+      "name": "加厚钢板",
+      "attribute": "闪避",
+      "tag": 2,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "相邻无心得卡：★+12",
+        "相邻恰好1张心得卡：★+10",
+        "相邻角色最高逻辑每满150：本卡★+2，周围8格其他心得卡各★+1"
+      ]
+    },
+    {
+      "name": "热血组合技",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "周围8格有破招卡：本卡及周围8格的会心、破招卡各★+5",
+        "相邻角色最高意志每满200：本卡★+2，周围8格其他会心、破招卡各★+1"
+      ]
+    },
+    {
+      "name": "上嘴脸",
+      "attribute": "会心",
+      "tag": 3,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "同行至少3张会心卡（含本卡）：同行心得卡★+6",
+        "相邻角色最高逻辑每满200：同行心得卡（含本卡）各★+2"
+      ]
+    },
+    {
+      "name": "情绪雪崩",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "相邻有角色：同行心得卡★+5",
+        "相邻角色最高逻辑每满300：同行心得卡★+1"
+      ]
+    },
+    {
+      "name": "战歌起",
+      "attribute": "破招",
+      "tag": 4,
+      "rarity": 4,
+      "group": "LEGEND",
+      "rules": [
+        "同列心得卡★+5",
+        "相邻角色最高感知每满150：同列心得卡★+2"
+      ]
+    }
+  ],
+  "grades": [
+    "F",
+    "F+",
+    "E-",
+    "E",
+    "E+",
+    "D-",
+    "D",
+    "D+",
+    "C-",
+    "C",
+    "C+",
+    "B-",
+    "B",
+    "B+",
+    "A-",
+    "A",
+    "A+",
+    "S",
+    "S+",
+    "SS"
+  ]
+}

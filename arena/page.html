@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>天平赛助手 · 虚环</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><svg viewBox="0 0 45 40" fill="none" aria-hidden="true"><path fill="#bff36b" d="M0 3h10l13 21L35 3h10L23 39z"/><path d="M13 3h19l-9 14z" fill="#ebfaf2"/><path fill="#75dbc4" d="m2 18 10 1 5 8-10-2zM43 18l-10 1-5 8 10-2z"/></svg>
+ <div><h1>天平赛助手</h1><span>虚环  /  DRAFT ASSIST</span></div></div>
+ <div class="push"></div><span class="offline"><i></i>本地识别</span>
+ <button data-act="help" class="link"><i data-icon="help"></i>使用说明</button>
+ <button data-act="reset" class="border"><i data-icon="reset"></i>重新开始</button>
+</div></header>
+<main class="wrap">
+ <nav id="progress" aria-label="选人流程"></nav>
+ <div class="layout">
+  <div class="workspace">
+   <section id="source" aria-label="导入截图"></section>
+   <div class="error" id="feedback" role="status" hidden></div>
+   <section id="options" class="panel"></section>
+  </div>
+  <aside>
+   <section id="team" class="panel"></section>
+   <section id="advice" class="panel" aria-live="polite"></section>
+  </aside>
+ </div>
+ <footer><span>虚环 · 天平赛</span><span>仅在当前设备处理截图　/　推荐依据为机体风格与队伍搭配</span></footer>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="dialog"><div class="row dialogHead"><h2 id="title"></h2><span class="push"></span><button class="x" data-act="close" aria-label="关闭">×</button></div><div id="modalContent"></div><div id="modalActions" class="row"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>请启用 JavaScript，截图全程在浏览器内处理。</noscript>
+<script>/*DATA*/</script>
+<script>/*HERO*/</script>
+<script>/*BOX*/</script>
+<script>/*RANK*/</script>
+<script>/*APP*/</script>
+</body></html>
