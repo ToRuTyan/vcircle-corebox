@@ -311,9 +311,16 @@ dialog{width:540px;max-width:94vw;max-height:90dvh;padding:0;border:1px solid #3
 .grid:has(.swapTarget) .tile:not(.swapTarget){opacity:.46;touch-action:auto;pointer-events:none}
 .grid:has(.swapTarget) .tile.hero{opacity:.68}
 .tile.card.swapTarget:is(:hover,:focus-visible,.hi){outline:2px solid var(--lime);outline-offset:1px;filter:brightness(1.22);z-index:3}
-.tile.card.swapTarget.restricted{border-color:#634956;box-shadow:none;opacity:.56;cursor:not-allowed}
+.tile.card.swapTarget.restricted{border-color:#b18155;box-shadow:none}
+.tile.card.swapTarget.suggested{outline:2px solid var(--lime);outline-offset:1px;box-shadow:inset 0 0 15px #a5ff3836}
 .placed.swapTarget{align-items:center;min-height:43px;padding:5px 1px}
-.placed.swapTarget.restricted{opacity:.66;cursor:not-allowed}
+.placed.swapTarget.restricted{opacity:.8}
+.swapRow .swap{min-width:0;gap:6px}
+.swapRow .swap small,.swapRow .swap>span:last-child{flex:none;white-space:nowrap}
+.swapRow.hasOffer .swap{border-color:#42816c;background:linear-gradient(105deg,#16333b,#132938)}
+.swapRow .betterSwap{font-style:normal;font-size:11px;line-height:17px;font-weight:700;flex:none;white-space:nowrap;padding:0 5px;border-radius:4px;background:var(--lime);color:#122819}
+.crewReadout .toUnused.hasOffer,.swapRow.hasOffer .compareSwap,#modalBody .betterTitle{color:var(--lime)}
+.toUnused.hasOffer:before{content:'';background:currentColor;width:5px;height:5px;margin-right:2px;border-radius:50%}
 .swapDiff{display:inline-flex;align-items:center;font-weight:700;color:#d3e1ef;line-height:1.3}
 .placed .swapDiff{margin-left:auto;font-size:14px}
 .swapDiff.loss{color:#ff9da5}
@@ -830,7 +837,9 @@ function solve(input,progress=()=>{}){
   // Cards in this set can lose existing stars when extra neighbours are added.
   // Otherwise every additional base star is strictly beneficial: only full
   // assignments can win. Equal copies are interchangeable in either mode.
-  const canLose=(c.workshop&&c.units.some(u=>u.highest))||c.bag.some(d=>[92201,92203,92404,93104,93201,93204,93301,93404,94202].includes(d.id));
+  // A manual swap fixes every copy in the supplied bag, even if dropping
+  // one would improve a neighbour's effect or resolve a unit constraint.
+  const canLose=!c.fixedDeck&&((c.workshop&&c.units.some(u=>u.highest))||c.bag.some(d=>[92201,92203,92404,93104,93201,93204,93301,93404,94202].includes(d.id)));
   const keyOf=d=>d.id*16+d.star;
   const idsSorted=allIds.slice().sort((x,y)=>priority(c.bag[y])-priority(c.bag[x])||keyOf(c.bag[x])-keyOf(c.bag[y]));
   const variants=perms(ALL.slice(0,required));
@@ -2120,6 +2129,8 @@ function start(n,depth){
 }
 function launch(depth){
  if(!canSolve())return;
+ if(swapWorker)return toast('正在重排，可先取消换卡');
+ if(plan()?.reflow)return refineSwap(depth);
  clearArrangement();
  clearTimeout(tick);
  const counts=S.chooseCount||S.goal==='mix'?nums:[S.count];
@@ -2177,13 +2188,14 @@ function drawCards(){
  }).join('')||`<div class="empty">${icon('bag',28)}<p>${owned&&!S.deck.length?'还没有添加心得卡':'没有符合筛选条件的卡'}</p>${btn('clearfilter',owned&&!S.deck.length?'去卡库添加':'重置筛选')}</div>`;
 }
 function renderSolution(){
+ stopSwapTasks();
  swapPick=null;
  result=cache[S.count]||null;
  if(!result?.best?.[index])index=0;
  const b=manualPlan||result?.best?.[index];view=ex=current=null;
  if(b){const c=config(S.count,b);view=E.inspect(c,b);ex=E.explain(c,b);
  current={...b,route:ex.recommended,open:b.open.filter(q=>!ex.optional.includes(q))}}
- boardUI();reportUI();solverUI()
+ boardUI();reportUI();solverUI();beginSwapHints()
 }
 function boardUI(){
  roleTip.hide();
@@ -2266,7 +2278,7 @@ function reportUI(){
  let html=comparison();
  if(liveUnits().some(u=>!u.w&&!u.l&&!u.p))html+='<p class="tip">有出战选手尚未填写属性，当前按 0 计算。请在「候选机体」中补全。</p>';
  if(!b){area.innerHTML=html+`<div class="empty">${icon(j?'sparkle':'grid',29)}<h3>${!result||j?'计算中…':'暂无可用方案'}</h3><p>${esc(result?.reason||'正在比较开格位置和选手、卡片的组合。')}</p>${result?.minExtra?btn('need','将预算设为 '+result.minUnlock+' 格','accent'):result&&!j?btn('retry','重新计算'):''}</div>`;return}
- const selected=b.manual?'手动调整':index&&b.rank<result.best[0].rank?'备选方案':result.exact?'穷举最优':'搜索最佳';
+ const selected=b.reflow?'换卡重排 · '+(b.reflow.exact?'穷举最优':'搜索最佳'):b.manual?'手动调整':index&&b.rank<result.best[0].rank?'备选方案':result.exact?'穷举最优':'搜索最佳';
 
  html+=`<div class="score"><div><small>${S.count} 人 · ${selected}</small><div class="big">${space?r.geo.toFixed(2)+' 分':scoreLabel(b)}</div></div><div class="scoreRight">${space?`通用卡位 ${r.filled} 个<br>双邻接 ${r.dual} 个`:`${r.stars}★　·　${r.filled}/${S.deck.length} 张　·　${r.metrics[4]} 特性<br>${liveUnits(b).map(u=>esc(u.name)).join(' / ')}`}</div></div>`;
  const unused=space?[]:S.deck.map((_,i)=>i).filter(i=>!b.slots.includes(i));
@@ -2282,15 +2294,16 @@ function reportUI(){
  const rest=S.k-b.route.length;
  html+=`<h3>${icon('unlock',16)}推荐解锁 ${b.route.length?btn('acceptRoute','沿用解锁','flat keep'):''}<small>${b.route.length} 格${rest?' · 可省 '+rest+' 次':''}</small></h3>`;
  html+=b.route.map((q,i)=>btn('info-'+q,`<i>${i+1}</i><b>${cell(q)}</b><span>${why(q)}</span>`,'step')).join('')||'<p class="tip">现有格子可完成这套摆法，无需解锁。</p>';
- html+=`<h3>${icon('cards',16)}心得卡位置 <small>${swapPick?'点击替换 · 总星变化':'点击查看联动'}</small></h3>`;
+ html+=`<h3>${icon('cards',16)}心得卡位置 <small>${swapWorker?'正在重排…':swapPick?'点击替换 · 原位星数变化':'点击查看联动'}</small></h3>`;
  html+=r.used.map(q=>{
   if(space)return btn('info-'+q,`<b>${cell(q)}</b>　通用卡位 · 邻接 ${r.props[q].n} 人`,'step');
   const d=labelOf(b,q),lv=S.deck[b.slots[q]][1],delta=ex.cards[q],a=r.props[q],t=DB.traits[d.feature];
-  if(swapPick)return swapTargetRow(q,d,lv);
+  if(swapPick&&!swapWorker)return swapTargetRow(q,d,lv);
   return btn('info-'+q,`<span class="pos">${cell(q)}</span><span class="grow"><strong>${d.name}</strong> <small>Lv.${lv}</small><small class="break">${a.n?'邻接 '+neighbours(q):'未邻接选手'} · 全盘净增 ${signed(delta.stars)}★</small>${a.n?`<small class="break">${tags[d.tag]} +${r.stars} / 人　${statText(d,lv)}</small>`:''}${t&&r.active.includes(q)?`<small class="break purple">◇ ${esc(t.short||t.condition)}</small>`:''}</span><b>${r.vals[q]}★</b>`,'placed t'+d.tag+' q'+d.rarity)
  }).join('')||'<p class="tip">全部可用格已被选手占用。</p>';
  if(unused.length)html+=unusedCardsUI(unused);
  area.innerHTML=html;
+ if(unused.length)paintSwapHints();
 }
 function cardDetail(id,lv,q){
  const d=card(id),placed=q!=null,t=DB.traits[d.feature],a=placed?view.props[q]:null;
@@ -2307,10 +2320,28 @@ function cardDetail(id,lv,q){
  dlg((placed?cell(q)+'　':'')+d.name,html);$('#modalHead h2').style.color=qualityInk[d.rarity]
 }
 function compareSwap(i){
- const b=plan(),c=config(S.count),d=card(S.deck[i][0]);let best=null;
- for(const q of b.open)if(view.occ[q]<0){const slots=b.slots.slice();slots[q]=i;const v=E.inspect(c,{...b,slots});if(v.valid&&!v.gap&&(!best||best.v.rank<v.rank))best={v,q}}
- const q=best?.q,v=best?.v;
- dlg(d.name+'　Lv.'+S.deck[i][1],best?`<p>固定选手、已开格和其他卡，逐格尝试后，最佳单步选择为 ${cell(q)}${b.slots[q]>=0?'，替换「'+labelOf(b,q).name+'」':' 的空位'}。</p><p>总星数 ${v.stars}（${signed(v.stars-view.stars)}）　邻接 ${v.links}（${signed(v.links-view.links)}）　对抗 ${v.power}（${signed(v.power-view.power)}）</p><p>${v.rank===view.rank?'与当前方案同分。':v.rank>view.rank?'该替换可提升当前方案，可进一步深度计算。':'按当前目标，替换后的排序低于所选方案。'}</p>`:'<p>暂无可用卡位，或替换后不满足技能、特性或分数要求。</p>')
+ const b=plan(),c=swapConfig(b),offer=swapHints.get(i);
+ let best=null,html='',buttons=btn('dismiss','关闭','sub');
+ if(offer){
+  const {q,plan:a}=offer;
+  html=`<h3 class="betterTitle">更优方案　${offerGain(a,b)}</h3>
+   <p>换下 ${cell(q)} 的「${esc(copyName(b.slots[q]))}」，将「${esc(copyName(i))}」排至 ${cell(a.slots.indexOf(i))}。</p>
+   <p>${goals[activeGoal()]}　${scoreLabel(b)} → <b>${scoreLabel(a)}</b><br>总星　${b.stars}★ → ${a.stars}★　·　建议开格　${b.route.length} → ${a.route.length}</p>
+   <p class="tip">保留出战阵容和换入后的整组卡，重新计算摆位及开格。</p>`;
+  if(!swapWorker)buttons+=btn('applySwap-'+i,'换入并重排','accent')
+ }
+ for(const q of b.open)if(view.occ[q]<0){
+  const slots=b.slots.slice();slots[q]=i;
+  const a=E.manual(c,{...b,slots});
+  if(a.valid&&!a.gap&&(!best||best.a.value<a.value||best.a.value===a.value&&best.a.stars<a.stars))best={a,q}
+ }
+ html+='<h3>原位比较</h3>';
+ if(best){
+  const {q,a}=best,v=E.inspect(c,a);
+  html+=`<p>固定机体和其他卡的位置，最佳单步选择为 ${cell(q)}${b.slots[q]>=0?'，替换「'+esc(copyName(b.slots[q]))+'」':' 的空位'}。</p>
+   <p>${goals[activeGoal()]}　${scoreLabel(b)} → ${scoreLabel(a)}<br>总星数 ${v.stars}（${signed(v.stars-view.stars)}）　邻接 ${v.links}（${signed(v.links-view.links)}）　对抗 ${v.power}（${signed(v.power-view.power)}）</p>`
+ }else html+='<p>原位放置无法满足当前限制，可尝试换入后重排。</p>';
+ dlg(copyName(i),html,buttons)
 }
 function math(){
  let r=view,b=plan(),p=preset(),s=r.stars;
@@ -2861,6 +2892,7 @@ function movePlacement(E,c,b,from,to){
  const required=new Set(roles.flatMap(footprint));
  for(let q=0;q<36;q++)if(slots[q]>=0)required.add(q);
  const moved={...b,slots,roles,manual:true};
+ delete moved.reflow;
  const tooFar=()=>error(`拥有开格数为 ${c.k}，当前路径所需格数超出可用次数`);
  if([...required].filter(q=>!c.open.includes(q)).length>c.k)return tooFar();
  let open=b.open.slice(),route=b.route.slice();
@@ -3019,29 +3051,317 @@ boardHost.addEventListener('click',e=>{
  if(e.detail&&performance.now()<squelchClick){e.preventDefault();e.stopImmediatePropagation();squelchClick=0}
 },true);
 
+// Kept self-contained so a worker can run this function without the UI.
+// c describes the selected units and the original bag. b holds bag indices.
+function optimizeSwap(E,c,b,options={}){
+ const depth=options.depth??0,limit=Math.max(0,Math.trunc(options.maxTries??128));
+ const cfg=E.mk(c),copies=b.slots.filter(i=>i>=0),n=copies.length,unitCount=b.roles.length;
+ const budget=Math.min(36-c.open.length,Math.max(0,Math.trunc(cfg.k)));
+ const minimum=Math.max(0,4*unitCount+n-c.open.length);
+ let tries=0,best=null,exact=false;
+ const done=()=>({plan:best?E.manual(c,best):null,exact,tries});
+ if(!n||b.slots.length!==36||new Set(copies).size!==n||copies.some(i=>!c.bag[i])||
+    !c.open.length||minimum>budget||unitCount!==c.units.length||unitCount!==b.ids.length||
+    unitCount<1||unitCount>Math.min(3,c.maxRoles??(cfg.kind===4?1:3))||
+    c.required?.some(id=>!copies.some(i=>c.bag[i].id===id))){
+  exact=true;return done()
+ }
+ const goal=cfg.goal==='link'?'links':cfg.goal;
+ const all=Array.from({length:36},(_,i)=>i),initial=new Set(c.open);
+ function consider(r,roles,mask,slots,projected=false){
+  tries++;
+  if(!r.valid||r.filled!==n)return;
+  let value=r[goal];
+  if(goal==='mix'){
+   // Same component caps and thresholds as a manually scored plan. Never
+   // move the reference as candidates arrive, even in a partial scan.
+   const ref=r.metrics.map((v,i)=>Math.max(v,c.reference?.[i]||0));
+   const parts=E.rating(r.metrics,ref);
+   if(c.floors&&parts.some((v,i)=>v<Math.round(c.floors[i]*10000)))return;
+   value=parts.reduce((s,v)=>s+v,0);
+  }
+  if(best){
+   if(value<best.value||value===best.value&&r.stars<best.stars)return;
+   if(value===best.value&&r.stars===best.stars){
+    if(best.route.length===minimum)return;
+    let need=0;
+    for(const p of roles)for(const q of E.blocks[p])if(!initial.has(q))need++;
+    for(let q=0;q<36;q++)if(slots[q]>=0&&!initial.has(q))need++;
+    if(need>=best.route.length)return
+   }
+  }
+  const raw={ids:b.ids.slice(),roles:roles.slice(),value,stars:r.stars,
+    slots:projected?slots.map(i=>i<0?-1:copies[i]):slots.slice(),
+    open:all.filter(q=>Math.floor(mask/2**q)%2)};
+  raw.route=mask===cfg.origin?[]:E.route(cfg,raw);
+  if(raw.route.length+c.open.length!==raw.open.length)return;
+  if(raw.route.some(q=>raw.slots[q]<0&&!roles.some(p=>E.blocks[p].includes(q)))){
+   raw.route=E.explain(c,raw,true).recommended;
+   raw.open=[...c.open,...raw.route].sort((a,b)=>a-b)
+  }
+  if(raw.route.length>budget)return;
+  if(best&&value===best.value&&r.stars===best.stars&&raw.route.length>=best.route.length)return;
+  best=raw
+ }
+ const open=new Set(b.open),mask=[...open].reduce((v,q)=>v+2**q,0);
+ const validAnchor=p=>Number.isInteger(p)&&p>=0&&p<30&&p%6<5&&E.blocks[p].every(q=>open.has(q));
+ const covered=new Set(b.roles.flatMap(p=>E.blocks[p]));
+ const feasible=b.roles.every(validAnchor)&&covered.size===4*unitCount&&c.open.every(q=>open.has(q))&&
+   all.every(q=>b.slots[q]<0||open.has(q)&&!covered.has(q));
+ // Seed the full search with the player's layout. A constraint violation
+ // on this layout is not proof that the new set of cards cannot be used.
+ const check=(ctx,roles,a)=>consider(E.score(ctx,a),roles,mask,a);
+ if(depth<0&&!limit)return done();
+ if(feasible)check(E.context(cfg,b.roles),b.roles,b.slots);
+ // Also seed larger searches with the same quick improvements used by the
+ // hint scanner. This lets a simple local repair survive a partial search.
+ function finish(){
+  if(depth<0||exact)return done();
+  const result=E.solve({...c,depth,fixedDeck:true,bag:copies.map(i=>c.bag[i]),
+    collect:(r,roles,m,a)=>consider(r,roles,m,a,true)},options.progress);
+  exact=result.exact;
+  return done()
+ }
+ if(depth===2||!feasible||tries>=limit)return finish();
+ // Try opening a neighbouring cell for an active card. At full budget the
+ // previous card cell has to be returnable. consider() checks reachability
+ // before accepting a move, including when that cell used to be a bridge.
+ function edges(){
+  if(!budget||tries>=limit)return;
+  const start=best||b,ctx=E.context(cfg,start.roles),a=start.slots.slice();
+  const shape=start.open.reduce((v,q)=>v+2**q,0),extra=start.open.length-c.open.length;
+  const from=start.open.filter(q=>a[q]>=0&&(extra<budget||!initial.has(q)));
+  from.sort((p,q)=>+(a[q]===options.incoming)-+(a[p]===options.incoming));
+  const to=E.frontier(shape).sort((p,q)=>cfg.sp[q]-cfg.sp[p]||ctx.props[q].n-ctx.props[p].n);
+  for(const p of from)for(const q of to){
+   if(tries>=limit)return;
+   a[q]=a[p];a[p]=-1;
+   consider(E.score(ctx,a),start.roles,shape+2**q-(extra>=budget?2**p:0),a);
+   a[p]=a[q];a[q]=-1
+  }
+ }
+ // Hint scans never start a full-board solver. For small shapes enumerate
+ // every ordered footprint and assignment if they fit the evaluation cap.
+ const anchors=all.filter(validAnchor),free=open.size-4*unitCount;
+ let ways=1;
+ for(let j=0;j<n&&ways<=limit;j++)ways*=free-j;
+ if(ways>0&&ways<=limit-tries){
+  const layouts=[],used=new Set(),roles=[];
+  function place(){
+   if(roles.length===unitCount){layouts.push(roles.slice());return}
+   for(const p of anchors){
+    if(E.blocks[p].some(q=>used.has(q)))continue;
+    roles.push(p);for(const q of E.blocks[p])used.add(q);
+    place();
+    for(const q of E.blocks[p])used.delete(q);roles.pop();
+    if(layouts.length*ways>limit-tries)break
+   }
+  }
+  place();
+  if(layouts.length*ways<=limit-tries){
+   for(const layout of layouts){
+    const ctx=E.context(cfg,layout),cells=[...open].filter(q=>ctx.occ[q]<0),a=Array(36).fill(-1);
+    function assign(j){
+     if(j===n){check(ctx,layout,a);return}
+     for(const q of cells)if(a[q]<0){a[q]=copies[j];assign(j+1);a[q]=-1}
+    }
+    assign(0)
+   }
+   exact=budget===0&&open.size===c.open.length;
+   if(!exact)edges();
+   return finish()
+  }
+ }
+ // Larger shapes use a bounded local search. A hint is always backed by
+ // a concrete legal layout; absence of a hint is not an optimality proof.
+ const swap=(a,i,j)=>{const t=a[i];a[i]=a[j];a[j]=t};
+ while(tries<limit){
+  const start=best||b,roles=start.roles.slice(),a=start.slots.slice(),ctx=E.context(cfg,roles);
+  const cells=[...open].filter(q=>ctx.occ[q]<0);
+  const incoming=cells.findIndex(q=>a[q]===options.incoming);
+  if(incoming>0)swap(cells,0,incoming);
+  for(let i=0;i<cells.length&&tries<limit;i++)for(let j=i+1;j<cells.length&&tries<limit;j++){
+   const p=cells[i],q=cells[j];
+   if(a[p]===a[q])continue;
+   swap(a,p,q);check(ctx,roles,a);swap(a,p,q)
+  }
+  for(let i=0;i<unitCount&&tries<limit;i++){
+   for(let j=i+1;j<unitCount&&tries<limit;j++){
+    swap(roles,i,j);check(E.context(cfg,roles),roles,a);swap(roles,i,j)
+   }
+   const p=roles[i];
+   for(const q of anchors){
+    if(tries>=limit)break;
+    if(p===q||E.blocks[q].some(h=>ctx.occ[h]>=0&&ctx.occ[h]!==i))continue;
+    const next=a.slice(),out=E.blocks[p].filter(h=>!E.blocks[q].includes(h));
+    const into=E.blocks[q].filter(h=>ctx.occ[h]!==i);
+    for(let j=0;j<out.length;j++)swap(next,out[j],into[j]);
+    roles[i]=q;check(E.context(cfg,roles),roles,next);roles[i]=p
+   }
+  }
+  if(!best||best===start)break
+ }
+ edges();
+ return finish()
+}
+if(typeof module!=='undefined')module.exports={optimizeSwap};
+
+// This function runs in a worker. Every badge must have a playable witness
+// for the exact copy and the exact replacement advertised by the UI.
+function findSwapHints(E,c,b,indices,history,emit){
+ const solve=typeof optimizeSwap==='function'?optimizeSwap:require('./swap-solver').optimizeSwap;
+ const better=(a,z)=>a.value>z.value||a.value===z.value&&
+    (a.stars>z.stars||a.stars===z.stars&&a.route.length<z.route.length);
+ const used=b.slots.flatMap((v,q)=>v>=0?[q]:[]);
+ if(!used.length||c.goal==='space')return;
+ const key=i=>{const d=c.bag[i];return [d.id,c.deck?.[i]?.[1],d.star,d.atk,d.hp].join('/')};
+ const active=used.map(q=>b.slots[q]),groups=new Map();
+ for(const i of indices){
+  if(!c.bag[i]||active.includes(i))continue;
+  const k=key(i);if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(i)
+ }
+ // Include known solutions even when the previous and current unlock
+ // routes differ. Never present a multi-card or roster change as a swap.
+ const past=(history||[]).filter(p=>p&&p.ids.join()===b.ids.join()&&
+   p.slots.filter(i=>i>=0).length===used.length&&p.route.length<=c.k);
+ const size=c.open.length+c.k;
+ const small=c.k<=2&&size<=12&&size-4*b.roles.length<=4;
+ for(const [kind,group] of groups){
+  const i=group[0];let best=null;
+  function keep(q,plan){
+   if(plan?.valid&&!plan.gap&&better(plan,b)&&(!best||better(plan,best.plan)))best={q,plan}
+  }
+  for(const old of past){
+   const added=old.slots.filter(x=>x>=0&&!active.includes(x));
+   if(added.length!==1||!c.bag[added[0]]||key(added[0])!==kind)continue;
+   const q=used.find(q=>!old.slots.includes(b.slots[q]));
+   if(q==null||key(b.slots[q])===kind)continue;
+   const slots=old.slots.map(x=>x===added[0]?i:x);
+   keep(q,E.manual(c,{ids:b.ids,roles:old.roles,open:old.open,route:old.route,slots}))
+  }
+  const checked=new Set();
+  for(const q of used){
+   const outgoing=key(b.slots[q]);
+   if(outgoing===kind||small&&checked.has(outgoing))continue;
+   checked.add(outgoing);
+   const slots=b.slots.slice();slots[q]=i;
+   const seed={...b,slots,manual:true};
+   const r=solve(E,c,seed,{incoming:i,depth:small?0:-1,maxTries:160});
+   keep(q,r.plan)
+  }
+  if(best)for(const copy of group){
+   const {q,plan}=best;
+   const mapped=copy===i?plan:E.manual(c,{...plan,slots:plan.slots.map(x=>x===i?copy:x)});
+   emit({i:copy,q,plan:mapped})
+  }
+ }
+}
+function swapThread(){
+ self.onmessage=({data:{c,b,indices,history,depth,incoming}})=>{
+  try{
+   const engine=coreBox();
+   if(indices){
+    findSwapHints(engine,c,b,indices,history,offer=>postMessage({offer}));
+    postMessage({done:true})
+   }else{
+    const start=Date.now(),timed=depth===1&&c.seconds>0,base=c.seed||20261227;
+    let tries=0,round=0,seed=b,result;
+    do{
+     result=optimizeSwap(engine,{...c,seed:base+round*193},seed,{
+      depth,incoming,progress:p=>postMessage({tries:tries+p.tries})
+     });
+     tries+=result.tries;round++;
+     if(result.plan)seed=result.plan
+    }while(timed&&!result.exact&&Date.now()-start<c.seconds*1000);
+    postMessage({result:{...result,tries}})
+   }
+  }catch{postMessage({error:true})}
+ }
+}
+function newSwapWorker(){
+ const source=[coreBox,optimizeSwap,findSwapHints].map(fn=>fn.toString()).join('\n')+'\n('+swapThread.toString()+')()';
+ const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ try{return new Worker(url)}finally{URL.revokeObjectURL(url)}
+}
+let swapHints=new Map(),hintWorker=null,swapWorker=null;
+function stopSwapTasks(){
+ hintWorker?.terminate();hintWorker=null;
+ swapWorker?.terminate();swapWorker=null;
+ swapHints.clear()
+}
+function swapConfig(b){return {...config(S.count,b),reference:result.reference}}
+function beginSwapHints(){
+ const b=plan();
+ if(!b||spaceMode()||editing||!view.used.length||Object.keys(jobs).length)return;
+ if(!b.manual&&index===0&&result.exact)return;
+ const indices=S.deck.flatMap((_,i)=>b.slots.includes(i)?[]:[i]);
+ if(!indices.length)return;
+ const history=[...result.best,...moveStack.filter(Boolean)];
+ const w=hintWorker=newSwapWorker();
+ function finish(failed){
+  if(hintWorker!==w)return;
+  w.terminate();hintWorker=null;paintSwapHints(failed)
+ }
+ w.onmessage=({data})=>{
+  if(hintWorker!==w||plan()!==b)return;
+  if(data.offer){
+   swapHints.set(data.offer.i,data.offer);paintSwapHints(false,data.offer.i);
+   if(!swapWorker&&swapPick?.i===data.offer.i)markSwapTargets()
+  }
+  else finish(data.error)
+ };
+ w.onerror=()=>finish(true);
+ w.postMessage({c:swapConfig(b),b,indices,history});paintSwapHints()
+}
+if(typeof module!=='undefined')module.exports={findSwapHints};
+
 // An unused card is a particular copy in S.deck. Only the placement changes.
 function copyName(i){
  const [id,lv]=S.deck[i];
  return card(id).name+' Lv.'+lv
 }
 function unusedCardsUI(indices){
- const hint=swapPick?'再点已选卡可取消':view.used.length?'选卡后点击棋盘换入':'当前无上阵卡位';
- return `<section id="unusedCards"><h3>${icon('bag',16)}未放入 · ${indices.length} 张<small>${hint}</small></h3>`+
+ return `<section id="unusedCards"><h3>${icon('bag',16)}未放入 · ${indices.length} 张<small id="swapStatus"></small></h3>`+
  indices.map(i=>{
   const [id,lv]=S.deck[i],d=card(id),picked=swapPick?.i===i;
   return `<div class="swapRow q${d.rarity} t${d.tag}">
     <button class="swap" data-a="swap-${i}" aria-pressed="${picked}" ${view.used.length?'':'disabled'}>
-     ${cardArt(d,22)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small><span>${picked?'已选':'换入'}</span>
+     ${cardArt(d,22)}<strong>${esc(d.name)}</strong><em class="betterSwap" data-offer="${i}" hidden></em><small>Lv.${lv}</small><span>${picked?'已选':'换入'}</span>
     </button>${btn('compareSwap-'+i,'比较','flat compareSwap','比较'+copyName(i)+'的替换收益')}</div>`
  }).join('')+'</section>'
 }
+function offerGain(a,b){
+ if(a.value!==b.value){
+  const diff=a.value-b.value;
+  if(activeGoal()==='mix')return '+'+Number((diff/10000).toFixed(diff<100?4:2))+' 分';
+  return signed(diff)+(activeGoal()==='stars'?'★':'')
+ }
+ return a.stars>b.stars?signed(a.stars-b.stars)+'★':'省 '+(b.route.length-a.route.length)+' 格'
+}
+function paintSwapHints(failed=false,only){
+ const status=$('#swapStatus');if(!status)return;
+ const b=plan(),total=swapHints.size;
+ status.textContent=swapWorker?'正在自动重排…':swapPick?'选择要换下的卡':!view.used.length?'当前无上阵卡位':
+  failed?'比较中断，请重新选择方案':hintWorker?'正在比较换卡收益…':total?total+' 张更优 · 点比较查看':'换入后自动重排';
+ const jump=$('.toUnused');
+ if(jump)jump.classList.toggle('hasOffer',!!total);
+ for(const {q,i,plan:a} of swapHints.values()){
+  if(only!=null&&only!==i)continue;
+  const badge=$('[data-offer="'+i+'"]');if(!badge)continue;
+  badge.hidden=false;badge.textContent='更优';
+  const row=badge.closest('.swapRow');
+  row.classList.add('hasOffer');
+  row.querySelector('.swap').title='建议换下 '+cell(q)+' '+copyName(b.slots[q])+'，重排后'+offerGain(a,b)+'。点击「比较」查看方案';
+ }
+}
 function swapDelta(out){
- if(!out.plan)return '<span class="swapDiff blocked">受限</span>';
+ if(!out.plan)return '<span class="swapDiff blocked">试排</span>';
  const delta=out.plan.stars-view.stars;
  return `<span class="swapDiff ${delta<0?'loss':delta>0?'gain':''}">${delta?signed(delta):'±0'}★</span>`
 }
 function swapTargetText(q,out){
- return cell(q)+' · '+copyName(plan().slots[q])+'　'+(out.error||'换为'+copyName(swapPick.i)+'，总星 '+view.stars+' → '+out.plan.stars)
+ return cell(q)+' · '+copyName(plan().slots[q])+'　'+(out.error?'原位受限，点击尝试重排':'换为'+copyName(swapPick.i)+'，原位总星 '+view.stars+' → '+out.plan.stars)
 }
 function swapTargetRow(q,d,lv){
  const out=swapPick.targets.get(q);
@@ -3060,12 +3380,14 @@ function revealUnused(i){
 }
 function markSwapTargets(){
  const {i,targets}=swapPick,[id,lv]=S.deck[i],d=card(id);
- $('#modebar').innerHTML=`<div class="swapBar q${d.rarity}" role="status">${cardArt(d,22)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small><span>点击上阵卡替换</span></div>`+btn('cancelSwap','取消换卡','flat stopSwap');
- $('#legend').innerHTML='<span class="swapKey">卡面数字为换入后的总星变化</span><span>原卡退回「未放入」</span>';
+ const offer=swapHints.get(i),msg=swapWorker?'正在自动重排…':offer?'建议换下 '+cell(offer.q)+' · '+offerGain(offer.plan,plan()):'点击上阵卡替换';
+ $('#modebar').innerHTML=`<div class="swapBar q${d.rarity}" role="status">${cardArt(d,22)}<strong>${esc(d.name)}</strong><small>Lv.${lv}</small><span>${msg}</span></div>`+btn('cancelSwap',swapWorker?'取消重排':'取消换卡','flat stopSwap');
+ $('#legend').innerHTML='<span class="swapKey">卡面显示原位星数变化</span><span>换入后自动重排</span>';
  for(const el of $$('#boardWrap [data-pos]')){
   const q=+el.dataset.pos,out=targets.get(q);
-  if(!out){el.disabled=true;continue}
+  if(!out||swapWorker){el.disabled=true;continue}
   el.classList.add('swapTarget');
+  if(q===offer?.q)el.classList.add('suggested');
   if(out.error)el.classList.add('restricted');
   el.dataset.a='replace-'+q;
   el.title=swapTargetText(q,out);
@@ -3074,15 +3396,15 @@ function markSwapTargets(){
  }
 }
 function chooseSwap(i){
+ if(swapWorker)return toast('正在自动重排，可先取消重排');
  if(swapPick?.i===i)return cancelSwap();
  const b=plan();
  if(!b||spaceMode()||!S.deck[i]||b.slots.includes(i))return;
  if(Object.keys(jobs).length)return toast('计算完成或停止后可换卡');
  if(!view.used.length)return toast('当前方案没有上阵的心得卡');
- const c={...config(S.count,b),reference:result.reference};
+ const c=swapConfig(b);
  const targets=new Map(view.used.map(q=>[q,replacePlacement(E,c,b,i,q)]));
- const first=view.used.find(q=>targets.get(q).plan);
- if(first==null)return toast(targets.get(view.used[0]).error);
+ const first=swapHints.get(i)?.q??view.used.find(q=>targets.get(q).plan)??view.used[0];
  swapPick={i,b,targets};mode='plan';squelchClick=0;
  boardUI();reportUI();revealUnused(i);
  const target=$('#boardWrap [data-pos="'+first+'"]');
@@ -3092,19 +3414,58 @@ function chooseSwap(i){
 function cancelSwap(){
  if(!swapPick)return;
  const i=swapPick.i;
+ swapWorker?.terminate();swapWorker=null;
  swapPick=null;boardUI();reportUI();
  revealUnused(i)?.focus({preventScroll:true})
 }
 function placeSwap(q){
- if(!swapPick||swapPick.b!==plan())return;
+ if(swapWorker||!swapPick||swapPick.b!==plan())return;
  const {b,i,targets}=swapPick,out=targets.get(q);
  if(!out)return;
- const previous=b.slots[q];
- if(!commitManual(b,out))return;
- const back=revealUnused(previous);
- back?.classList.add('returned');
- $('#boardWrap [data-pos="'+q+'"]')?.focus({preventScroll:true});
- toast(`${cell(q)} 换入 ${copyName(i)}，${copyName(previous)} 已退回「未放入」　${b.stars}★ → ${manualPlan.stars}★`)
+ const slots=b.slots.slice();slots[q]=i;
+ const offer=swapHints.get(i);
+ const seed=offer?.q===q?offer.plan:out.plan||{...b,slots,manual:true};
+ runSwap(seed,0,b.slots[q])
+}
+function applySwapHint(i){
+ const offer=swapHints.get(i);closeDlg();
+ if(!offer||swapWorker)return;
+ if(swapPick?.i!==i)chooseSwap(i);
+ if(swapPick?.i===i)placeSwap(offer.q)
+}
+function refineSwap(depth){
+ const b=plan();
+ if(b.reflow.exact)return toast('换入后的卡组已完成穷举');
+ swapPick={b,i:b.reflow.i,targets:new Map()};mode='plan';
+ runSwap(b,depth,null)
+}
+function runSwap(seed,depth,previous){
+ const {b,i}=swapPick,c=swapConfig(b),w=swapWorker=newSwapWorker();
+ if(depth===1)c.seed=20261227+(++attempt)*311;
+ boardUI();reportUI();
+ function fail(message){
+  if(swapWorker!==w)return;
+  cancelSwap();toast(message)
+ }
+ w.onerror=()=>fail('重排中断，已保留原方案');
+ w.onmessage=({data})=>{
+  if(swapWorker!==w||plan()!==b)return;
+  if(data.tries!=null){
+   const status=$('.swapBar span:last-child');if(status)status.textContent='正在重排 · '+fmt(data.tries);
+   return
+  }
+  if(data.error)return fail('重排失败，已保留原方案');
+  const {plan:a,exact}=data.result;
+  if(!a)return fail((exact?'换入后没有满足要求的摆法':'暂未找到满足要求的摆法')+'，已保留原方案');
+  const pos=a.slots.indexOf(i);
+  if(pos<0||a.slots.includes(previous)||!a.valid||a.gap)return fail('重排无效，已保留原方案');
+  a.reflow={i,exact};
+  if(!commitManual(b,{plan:a}))return;
+  if(previous!=null)revealUnused(previous)?.classList.add('returned');
+  $('#boardWrap [data-pos="'+pos+'"]')?.focus({preventScroll:true});
+  toast(`${copyName(i)} 已排至 ${cell(pos)}${previous==null?'':'，'+copyName(previous)+' 已退回「未放入」'}　${scoreLabel(b)} → ${scoreLabel(a)}`)
+ };
+ w.postMessage({c,b:seed,depth,incoming:i})
 }
 document.addEventListener('keydown',e=>{
  if(swapPick&&e.key==='Escape'&&!$('#modal').open){e.preventDefault();cancelSwap()}
@@ -3284,6 +3645,7 @@ function action(key){
   else if(b&&b.slots[n]>=0&&!spaceMode())cardDetail(...S.deck[b.slots[n]],n);
   else dlg(cell(n)+' · '+(S.special.includes(n)?'特性格':'普通格'),`<p>${b?.route.includes(n)?'第 '+(b.route.indexOf(n)+1)+' 步解锁，'+why(n):S.open.includes(n)?'已解锁':'当前未解锁'}。</p><p>${b?'相邻选手　'+(neighbours(n)||'无'):''}</p>`,btn('edit','编辑棋盘')+btn('dismiss','关闭','accent'));break}
  case 'swap':chooseSwap(n);break;
+ case 'applySwap':applySwapHint(n);break;
  case 'compareSwap':compareSwap(n);break;
  case 'replace':placeSwap(n);break;
  case 'cancelSwap':cancelSwap();break;
