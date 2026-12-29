@@ -1,0 +1,7 @@
+# 保持嵌入脚本和现有网页中的换行符，保证跨平台构建结果一致。
+/arena/* -text
+/src/* -text
+/index.html -text
+/THIRD_PARTY_NOTICES.txt -text
+*.cjs text eol=lf
+*.md text eol=lf
